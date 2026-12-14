@@ -1,0 +1,11 @@
+# EchoLang 2.0 - Gothic Noir theme (black, charcoal, taupe on light taupe)
+[theme]
+base = "light"
+primaryColor = "#54463A"
+backgroundColor = "#EDE8E0"
+secondaryBackgroundColor = "#E2DBCF"
+textColor = "#0E0E0E"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"

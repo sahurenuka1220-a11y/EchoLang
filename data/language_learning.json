@@ -1,0 +1,126 @@
+{
+  "decks": {
+    "hi": {
+      "vocabulary": [
+        {"en": "Hello / Greetings", "target": "नमस्ते", "transliteration": "Namaste", "category": "Greetings"},
+        {"en": "Thank you", "target": "धन्यवाद", "transliteration": "Dhanyavaad", "category": "Politeness"},
+        {"en": "Please", "target": "कृपया", "transliteration": "Kripaya", "category": "Politeness"},
+        {"en": "Water", "target": "पानी", "transliteration": "Paani", "category": "Essentials"},
+        {"en": "Help", "target": "मदद", "transliteration": "Madad", "category": "Emergency"},
+        {"en": "Where is the station?", "target": "स्टेशन कहाँ है?", "transliteration": "Station kahan hai?", "category": "Travel"}
+      ],
+      "sentences": [
+        {"en": "How are you today?", "target": "आज आप कैसे हैं?", "transliteration": "Aaj aap kaise hain?"},
+        {"en": "I am learning Hindi.", "target": "मैं हिन्दी सीख रहा हूँ।", "transliteration": "Main Hindi seekh raha hoon."}
+      ]
+    },
+    "es": {
+      "vocabulary": [
+        {"en": "Hello", "target": "Hola", "transliteration": "Hola", "category": "Greetings"},
+        {"en": "Thank you", "target": "Gracias", "transliteration": "Gracias", "category": "Politeness"},
+        {"en": "Please", "target": "Por favor", "transliteration": "Por favor", "category": "Politeness"},
+        {"en": "Water", "target": "Agua", "transliteration": "Agua", "category": "Essentials"},
+        {"en": "Excuse me", "target": "Disculpe", "transliteration": "Disculpe", "category": "Politeness"},
+        {"en": "Where is the hospital?", "target": "¿Dónde está el hospital?", "transliteration": "Donde esta el hospital?", "category": "Travel"}
+      ],
+      "sentences": [
+        {"en": "Good morning, nice to meet you.", "target": "Buenos días, mucho gusto.", "transliteration": "Buenos dias, mucho gusto."},
+        {"en": "Could you speak more slowly?", "target": "¿Podría hablar más despacio?", "transliteration": "Podria hablar mas despacio?"}
+      ]
+    },
+    "fr": {
+      "vocabulary": [
+        {"en": "Hello", "target": "Bonjour", "transliteration": "Bonjour", "category": "Greetings"},
+        {"en": "Thank you", "target": "Merci", "transliteration": "Merci", "category": "Politeness"},
+        {"en": "Please", "target": "S'il vous plaît", "transliteration": "S'il vous plait", "category": "Politeness"},
+        {"en": "Water", "target": "Eau", "transliteration": "Eau", "category": "Essentials"},
+        {"en": "Yes / No", "target": "Oui / Non", "transliteration": "Oui / Non", "category": "Basics"},
+        {"en": "I do not understand", "target": "Je ne comprends pas", "transliteration": "Je ne comprends pas", "category": "Conversation"}
+      ],
+      "sentences": [
+        {"en": "How much does this cost?", "target": "Combien ça coûte ?", "transliteration": "Combien ca coute ?"},
+        {"en": "Thank you for your help.", "target": "Merci pour votre aide.", "transliteration": "Merci pour votre aide."}
+      ]
+    },
+    "de": {
+      "vocabulary": [
+        {"en": "Hello", "target": "Hallo", "transliteration": "Hallo", "category": "Greetings"},
+        {"en": "Thank you", "target": "Danke schön", "transliteration": "Danke schoen", "category": "Politeness"},
+        {"en": "Please", "target": "Bitte", "transliteration": "Bitte", "category": "Politeness"},
+        {"en": "Water", "target": "Wasser", "transliteration": "Wasser", "category": "Essentials"},
+        {"en": "Train station", "target": "Bahnhof", "transliteration": "Bahnhof", "category": "Travel"},
+        {"en": "Excuse me", "target": "Entschuldigung", "transliteration": "Entschuldigung", "category": "Politeness"}
+      ],
+      "sentences": [
+        {"en": "Where is the exit?", "target": "Wo ist der Ausgang?", "transliteration": "Wo ist der Ausgang?"},
+        {"en": "I need assistance.", "target": "Ich brauche Hilfe.", "transliteration": "Ich brauche Hilfe."}
+      ]
+    },
+    "bn": {
+      "vocabulary": [
+        {"en": "Hello", "target": "নমস্কার", "transliteration": "Nomoshkar", "category": "Greetings"},
+        {"en": "Thank you", "target": "ধন্যবাদ", "transliteration": "Dhonnobad", "category": "Politeness"},
+        {"en": "Water", "target": "জল", "transliteration": "Jol", "category": "Essentials"},
+        {"en": "Please help", "target": "দয়া করে সাহায্য করুন", "transliteration": "Doya kore sahajjo korun", "category": "Emergency"}
+      ],
+      "sentences": [
+        {"en": "How are you?", "target": "আপনি কেমন আছেন?", "transliteration": "Apni kemon achen?"}
+      ]
+    },
+    "mr": {
+      "vocabulary": [
+        {"en": "Hello", "target": "नमस्कार", "transliteration": "Namaskar", "category": "Greetings"},
+        {"en": "Thank you", "target": "धन्यवाद", "transliteration": "Dhanyavaad", "category": "Politeness"},
+        {"en": "Water", "target": "पाणी", "transliteration": "Paani", "category": "Essentials"},
+        {"en": "Please", "target": "कृपया", "transliteration": "Kripaya", "category": "Politeness"}
+      ],
+      "sentences": [
+        {"en": "How are you?", "target": "तुम्ही कसे आहात?", "transliteration": "Tumhi kase aahat?"}
+      ]
+    },
+    "ta": {
+      "vocabulary": [
+        {"en": "Hello", "target": "வணக்கம்", "transliteration": "Vanakkam", "category": "Greetings"},
+        {"en": "Thank you", "target": "நன்றி", "transliteration": "Nandri", "category": "Politeness"},
+        {"en": "Water", "target": "தண்ணீர்", "transliteration": "Thanneer", "category": "Essentials"},
+        {"en": "Help", "target": "உதவி", "transliteration": "Udhavi", "category": "Emergency"}
+      ],
+      "sentences": [
+        {"en": "How are you?", "target": "நீங்கள் எப்படி இருக்கிறீர்கள்?", "transliteration": "Neengal eppadi irukkireergal?"}
+      ]
+    },
+    "te": {
+      "vocabulary": [
+        {"en": "Hello", "target": "నమస్కారం", "transliteration": "Namaskaram", "category": "Greetings"},
+        {"en": "Thank you", "target": "ధన్యవాదాలు", "transliteration": "Dhanyavaadalu", "category": "Politeness"},
+        {"en": "Water", "target": "నీరు", "transliteration": "Neeru", "category": "Essentials"},
+        {"en": "Help", "target": "సహాయం", "transliteration": "Sahaayam", "category": "Emergency"}
+      ],
+      "sentences": [
+        {"en": "How are you?", "target": "మీరు ఎలా ఉన్నారు?", "transliteration": "Meeru ela unnaru?"}
+      ]
+    },
+    "gu": {
+      "vocabulary": [
+        {"en": "Hello", "target": "નમસ્તે", "transliteration": "Namaste", "category": "Greetings"},
+        {"en": "Thank you", "target": "આભાર", "transliteration": "Aabhaar", "category": "Politeness"},
+        {"en": "Water", "target": "પાણી", "transliteration": "Paani", "category": "Essentials"},
+        {"en": "Help", "target": "મદદ", "transliteration": "Madad", "category": "Emergency"}
+      ],
+      "sentences": [
+        {"en": "How are you?", "target": "તમે કેમ છો?", "transliteration": "Tame kem cho?"}
+      ]
+    },
+    "pa": {
+      "vocabulary": [
+        {"en": "Hello", "target": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "transliteration": "Sat Sri Akaal", "category": "Greetings"},
+        {"en": "Thank you", "target": "ਧੰਨਵਾਦ", "transliteration": "Dhanvaad", "category": "Politeness"},
+        {"en": "Water", "target": "ਪਾਣੀ", "transliteration": "Paani", "category": "Essentials"},
+        {"en": "Help", "target": "ਮਦਦ", "transliteration": "Madad", "category": "Emergency"}
+      ],
+      "sentences": [
+        {"en": "How are you?", "target": "ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ?", "transliteration": "Tusi kiven ho?"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "idioms": [
+    {
+      "phrase": "break a leg",
+      "meaning": "Good luck (especially before a performance)",
+      "literal_warning": "Literal translation implies physical injury and will confuse listeners.",
+      "context_tag": "idiom",
+      "guidance": "Translate the intended meaning ('Good luck / Best wishes') rather than the literal words.",
+      "suggested_english_paraphrase": "Good luck with your performance!"
+    },
+    {
+      "phrase": "piece of cake",
+      "meaning": "Something very easy to do",
+      "literal_warning": "Literal translation refers to pastry/dessert.",
+      "context_tag": "idiom",
+      "guidance": "Use an equivalent expression meaning 'very easy' unless actually ordering dessert.",
+      "suggested_english_paraphrase": "It is very easy."
+    },
+    {
+      "phrase": "under the weather",
+      "meaning": "Feeling slightly ill or unwell",
+      "literal_warning": "Literal translation sounds like standing outdoors in bad weather.",
+      "context_tag": "medical_idiom",
+      "guidance": "In healthcare or daily conversation, paraphrase as feeling sick or unwell.",
+      "suggested_english_paraphrase": "I am feeling unwell today."
+    },
+    {
+      "phrase": "hit the sack",
+      "meaning": "Go to sleep / go to bed",
+      "literal_warning": "Literal translation means striking a bag.",
+      "context_tag": "idiom",
+      "guidance": "Translate as 'going to sleep'.",
+      "suggested_english_paraphrase": "I am going to sleep."
+    },
+    {
+      "phrase": "once in a blue moon",
+      "meaning": "Very rarely",
+      "literal_warning": "Literal astronomical wording is often misunderstood.",
+      "context_tag": "idiom",
+      "guidance": "Translate as 'very rarely' or 'almost never'.",
+      "suggested_english_paraphrase": "This happens very rarely."
+    },
+    {
+      "phrase": "bite the bullet",
+      "meaning": "Endure a difficult or painful situation bravely",
+      "literal_warning": "Literal translation sounds violent or nonsensical.",
+      "context_tag": "idiom",
+      "guidance": "Paraphrase as accepting a difficult necessity.",
+      "suggested_english_paraphrase": "Accept and face the difficult situation."
+    },
+    {
+      "phrase": "call it a day",
+      "meaning": "Stop working for the day",
+      "literal_warning": "Literal translation does not convey finishing work.",
+      "context_tag": "workplace_idiom",
+      "guidance": "Translate as finishing work or stopping for today.",
+      "suggested_english_paraphrase": "Let us stop working for today."
+    },
+    {
+      "phrase": "cost an arm and a leg",
+      "meaning": "Very expensive",
+      "literal_warning": "Literal translation can cause alarm in medical or shopping contexts.",
+      "context_tag": "idiom",
+      "guidance": "Translate as 'extremely expensive'.",
+      "suggested_english_paraphrase": "It is very expensive."
+    },
+    {
+      "phrase": "spill the beans",
+      "meaning": "Reveal a secret",
+      "literal_warning": "Literal translation refers to dropping food.",
+      "context_tag": "idiom",
+      "guidance": "Translate as revealing secret information.",
+      "suggested_english_paraphrase": "Reveal the secret."
+    },
+    {
+      "phrase": "get out of hand",
+      "meaning": "Become uncontrollable",
+      "literal_warning": "Literal translation refers to something slipping from one's palm.",
+      "context_tag": "idiom",
+      "guidance": "Translate as becoming out of control.",
+      "suggested_english_paraphrase": "The situation became uncontrollable."
+    }
+  ],
+  "ambiguous_terms": [
+    {
+      "term": "bank",
+      "senses": [
+        "Financial institution (where money is kept)",
+        "Riverbank (edge of a river)"
+      ],
+      "tip": "Specify 'financial bank' or 'river bank' for accurate regional language translation."
+    },
+    {
+      "term": "right",
+      "senses": [
+        "Direction (opposite of left)",
+        "Correct / accurate",
+        "Legal or human entitlement"
+      ],
+      "tip": "Clarify direction vs correctness vs legal right, especially for Hindi/Tamil/Spanish."
+    },
+    {
+      "term": "cold",
+      "senses": [
+        "Low temperature (weather/water)",
+        "Viral illness (common cold)",
+        "Unfriendly demeanor"
+      ],
+      "tip": "In medical contexts use 'common cold (illness)' rather than just 'cold'."
+    },
+    {
+      "term": "book",
+      "senses": [
+        "Printed or bound reading material (noun)",
+        "Reserve a ticket, hotel, or appointment (verb)"
+      ],
+      "tip": "Include an object or clarify 'reserve' when translating travel requests."
+    },
+    {
+      "term": "charge",
+      "senses": [
+        "Fee or price",
+        "Battery electrical charge",
+        "Legal accusation"
+      ],
+      "tip": "Clarify context (payment vs battery vs legal) to prevent mistranslation."
+    },
+    {
+      "term": "shot",
+      "senses": [
+        "Medical injection / vaccine",
+        "Photograph",
+        "Attempt / try"
+      ],
+      "tip": "In healthcare, prefer 'injection' or 'vaccination' for unambiguous translation."
+    }
+  ]
+}

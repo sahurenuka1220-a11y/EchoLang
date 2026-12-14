@@ -1,0 +1,24 @@
+
+# Virtual environments
+.venv/
+.venv313/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secret keys and passwords
+.env
+.env.*
+!.env.example
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Editor files
+.vscode/
+
+# Logs
+*.log
+storage/models/

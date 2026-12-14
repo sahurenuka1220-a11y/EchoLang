@@ -1,0 +1,185 @@
+{
+  "categories": [
+    {
+      "id": "medical",
+      "title": "Medical Emergency",
+      "icon": "🚑",
+      "phrases": [
+        {
+          "id": "med_1",
+          "en": "I need a doctor immediately.",
+          "translations": {
+            "hi": "मुझे तुरंत डॉक्टर की ज़रूरत है।",
+            "es": "Necesito un médico de inmediato.",
+            "fr": "J'ai besoin d'un médecin immédiatement.",
+            "de": "Ich brauche sofort einen Arzt.",
+            "bn": "আমার অবিলম্বে একজন ডাক্তার প্রয়োজন।",
+            "mr": "मला तातडीने डॉक्टरांची गरज आहे.",
+            "ta": "எனக்கு உடனடியாக மருத்துவர் தேவை.",
+            "te": "నాకు వెంటనే డాక్టర్ అవసరం.",
+            "gu": "મારે તાત્કાલિક ડૉક્ટરની જરૂર છે.",
+            "pa": "ਮੈਨੂੰ ਤੁਰੰਤ ਡਾਕਟਰ ਦੀ ਲੋੜ ਹੈ।"
+          }
+        },
+        {
+          "id": "med_2",
+          "en": "Please call an ambulance.",
+          "translations": {
+            "hi": "कृपया एम्बुलेंस बुलाएँ।",
+            "es": "Por favor, llame a una ambulancia.",
+            "fr": "Veuillez appeler une ambulance.",
+            "de": "Bitte rufen Sie einen Krankenwagen.",
+            "bn": "দয়া করে একটি অ্যাম্বুলেন্স ডাকুন।",
+            "mr": "कृपया रुग्णवाहिका बोलवा.",
+            "ta": "தயவுசெய்து ஆம்புலன்ஸை அழைக்கவும்.",
+            "te": "దయచేసి అంబులెన్స్‌ని పిలవండి.",
+            "gu": "કૃપા કરીને એમ્બ્યુલન્સ બોલાવો.",
+            "pa": "ਕਿਰਪਾ ਕਰਕੇ ਐਂਬੂਲੈਂਸ ਬੁਲਾਓ।"
+          }
+        },
+        {
+          "id": "med_3",
+          "en": "I have a severe allergy.",
+          "translations": {
+            "hi": "मुझे गंभीर एलर्जी है।",
+            "es": "Tengo una alergia grave.",
+            "fr": "J'ai une allergie grave.",
+            "de": "Ich habe eine schwere Allergie.",
+            "bn": "আমার গুরুতর অ্যালার্জি আছে।",
+            "mr": "मला तीव्र अ‍ॅलर्जी आहे.",
+            "ta": "எனக்கு கடுமையான ஒவ்வாமை உள்ளது.",
+            "te": "నాకు తీవ్రమైన అలర్జీ ఉంది.",
+            "gu": "મને ગંભીર એલર્જી છે.",
+            "pa": "ਮੈਨੂੰ ਗੰਭੀਰ ਐਲਰਜੀ ਹੈ।"
+          }
+        },
+        {
+          "id": "med_4",
+          "en": "I cannot breathe properly.",
+          "translations": {
+            "hi": "मैं ठीक से सांस नहीं ले पा रहा हूँ।",
+            "es": "No puedo respirar bien.",
+            "fr": "Je n'arrive pas à respirer correctement.",
+            "de": "Ich kann nicht richtig atmen.",
+            "bn": "আমি ঠিকমতো শ্বাস নিতে পারছি না।",
+            "mr": "मला नीट श्वास घेता येत नाहीये.",
+            "ta": "என்னால் சரியாக சுவாசிக்க முடியவில்லை.",
+            "te": "నేను సరిగ్గా శ్వాస తీసుకోలేకపోతున్నాను.",
+            "gu": "હું બરાબર શ્વાસ લઈ શકતો નથી.",
+            "pa": "ਮੈਂ ਠੀਕ ਤਰ੍ਹਾਂ ਸਾਹ ਨਹੀਂ ਲੈ ਪਾ ਰਿਹਾ ਹਾਂ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Police & Personal Safety",
+      "icon": "🚨",
+      "phrases": [
+        {
+          "id": "saf_1",
+          "en": "Help! Please call the police.",
+          "translations": {
+            "hi": "मदद कीजिए! कृपया पुलिस को बुलाएँ।",
+            "es": "¡Ayuda! Por favor, llame a la policía.",
+            "fr": "Au secours ! Veuillez appeler la police.",
+            "de": "Hilfe! Bitte rufen Sie die Polizei.",
+            "bn": "সাহায্য করুন! দয়া করে পুলিশকে ডাকুন।",
+            "mr": "मदत करा! कृपया पोलिसांना बोलवा.",
+            "ta": "உதவி! தயவுசெய்து காவல்துறையை அழைக்கவும்.",
+            "te": "సహాయం! దయచేసి పోలీసులను పిలవండి.",
+            "gu": "મદદ કરો! કૃપા કરીને પોલીસને બોલાવો.",
+            "pa": "ਮਦਦ ਕਰੋ! ਕਿਰਪਾ ਕਰਕੇ ਪੁਲਿਸ ਨੂੰ ਬੁਲਾਓ।"
+          }
+        },
+        {
+          "id": "saf_2",
+          "en": "I am lost. Can you help me?",
+          "translations": {
+            "hi": "मैं रास्ता भटक गया हूँ। क्या आप मेरी मदद कर सकते हैं?",
+            "es": "Estoy perdido. ¿Puede ayudarme?",
+            "fr": "Je suis perdu. Pouvez-vous m'aider ?",
+            "de": "Ich habe mich verlaufen. Können Sie mir helfen?",
+            "bn": "আমি পথ হারিয়েছি। আপনি কি আমাকে সাহায্য করতে পারেন?",
+            "mr": "मी रस्ता चुकलो आहे. तुम्ही मला मदत करू शकता का?",
+            "ta": "நான் வழி தவறிவிட்டேன். எனக்கு உதவ முடியுமா?",
+            "te": "నేను దారి తప్పిపోయాను. మీరు నాకు సహాయం చేయగలరా?",
+            "gu": "હું રસ્તો ભૂલી ગયો છું. શું તમે મને મદદ કરી શકો?",
+            "pa": "ਮੈਂ ਰਸਤਾ ਭੁੱਲ ਗਿਆ ਹਾਂ। ਕੀ ਤੁਸੀਂ ਮੇਰੀ ਮਦਦ ਕਰ ਸਕਦੇ ਹੋ?"
+          }
+        },
+        {
+          "id": "saf_3",
+          "en": "There is a fire. Evacuate immediately.",
+          "translations": {
+            "hi": "आग लगी है। तुरंत बाहर निकलें।",
+            "es": "Hay un incendio. Evacúen de inmediato.",
+            "fr": "Il y a un incendie. Évacuez immédiatement.",
+            "de": "Es brennt. Bitte sofort evakuieren.",
+            "bn": "আগুন লেগেছে। অবিলম্বে বেরিয়ে যান।",
+            "mr": "आग लागली आहे. ताबडतोब बाहेर पडा.",
+            "ta": "தீ விபத்து ஏற்பட்டுள்ளது. உடனே வெளியேறுங்கள்.",
+            "te": "మంటలు అంటుకున్నాయి. వెంటనే ఖాళీ చేయండి.",
+            "gu": "આગ લાગી છે. તાત્કાલિક બહાર નીકળો.",
+            "pa": "ਅੱਗ ਲੱਗ ਗਈ ਹੈ। ਤੁਰੰਤ ਬਾਹਰ ਨਿਕਲੋ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "essential",
+      "title": "Accessibility & Urgent Needs",
+      "icon": "♿",
+      "phrases": [
+        {
+          "id": "ess_1",
+          "en": "I need clean drinking water.",
+          "translations": {
+            "hi": "मुझे साफ पीने का पानी चाहिए।",
+            "es": "Necesito agua potable limpia.",
+            "fr": "J'ai besoin d'eau potable propre.",
+            "de": "Ich brauche sauberes Trinkwasser.",
+            "bn": "আমার পরিষ্কার পানীয় জল প্রয়োজন।",
+            "mr": "मला पिण्याचे स्वच्छ पाणी हवे आहे.",
+            "ta": "எனக்கு சுத்தமான குடிநீர் தேவை.",
+            "te": "నాకు శుభ్రమైన తాగునీరు కావాలి.",
+            "gu": "મારે પીવાનું ચોખ્ખું પાણી જોઈએ છે.",
+            "pa": "ਮੈਨੂੰ ਸਾਫ਼ ਪੀਣ ਵਾਲਾ ਪਾਣੀ ਚਾਹੀਦਾ ਹੈ।"
+          }
+        },
+        {
+          "id": "ess_2",
+          "en": "Where is the nearest hospital?",
+          "translations": {
+            "hi": "सबसे नज़दीकी अस्पताल कहाँ है?",
+            "es": "¿Dónde está el hospital más cercano?",
+            "fr": "Où est l'hôpital le plus proche ?",
+            "de": "Wo ist das nächste Krankenhaus?",
+            "bn": "সবচেয়ে কাছের হাসপাতাল কোথায়?",
+            "mr": "जवळचे रुग्णालय कुठे आहे?",
+            "ta": "அருகிலுள்ள மருத்துவமனை எங்கே உள்ளது?",
+            "te": "దగ్గరలోని ఆసుపత్రి ఎక్కడ ఉంది?",
+            "gu": "સૌથી નજીકની હોસ્પિટल ક્યાં છે?",
+            "pa": "ਸਭ ਤੋਂ ਨੇੜਲਾ ਹਸਪਤਾਲ ਕਿੱਥੇ ਹੈ?"
+          }
+        },
+        {
+          "id": "ess_3",
+          "en": "Please speak slowly. I use assistive speech.",
+          "translations": {
+            "hi": "कृपया धीरे बोलें। मैं सहायक वाणी का उपयोग करता हूँ।",
+            "es": "Por favor, hable despacio. Uso asistencia de voz.",
+            "fr": "Veuillez parler lentement. J'utilise une synthèse vocale.",
+            "de": "Bitte sprechen Sie langsam. Ich nutze Sprachassistenz.",
+            "bn": "দয়া করে আস্তে বলুন। আমি সহায়ক ভয়েস ব্যবহার করি।",
+            "mr": "कृपया हळू बोला. मी सहाय्यक आवाज वापरतो.",
+            "ta": "தயவுசெய்து மெதுவாகப் பேசுங்கள். நான் குரல் உதவியைப் பயன்படுத்துகிறேன்.",
+            "te": "దయచేసి నెమ్మదిగా మాట్లాడండి. నేను సహాయక వాయిస్‌ని ఉపయోగిస్తాను.",
+            "gu": "કૃપા કરીને ધીમે બોલો. હું સહાયક વૉઇસનો ઉપયોગ કરું છું.",
+            "pa": "ਕਿਰਪਾ ਕਰਕੇ ਹੌਲੀ ਬੋਲੋ। ਮੈਂ ਸਹਾਇਕ ਆਵਾਜ਼ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹਾਂ।"
+          }
+        }
+      ]
+    }
+  ]
+}
