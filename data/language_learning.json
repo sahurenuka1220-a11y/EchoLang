@@ -2,125 +2,2210 @@
   "decks": {
     "hi": {
       "vocabulary": [
-        {"en": "Hello / Greetings", "target": "नमस्ते", "transliteration": "Namaste", "category": "Greetings"},
-        {"en": "Thank you", "target": "धन्यवाद", "transliteration": "Dhanyavaad", "category": "Politeness"},
-        {"en": "Please", "target": "कृपया", "transliteration": "Kripaya", "category": "Politeness"},
-        {"en": "Water", "target": "पानी", "transliteration": "Paani", "category": "Essentials"},
-        {"en": "Help", "target": "मदद", "transliteration": "Madad", "category": "Emergency"},
-        {"en": "Where is the station?", "target": "स्टेशन कहाँ है?", "transliteration": "Station kahan hai?", "category": "Travel"}
+        {
+          "en": "Hello",
+          "target": "नमस्ते",
+          "transliteration": "Namaste",
+          "category": "Greetings"
+        },
+        {
+          "en": "Thank you",
+          "target": "धन्यवाद",
+          "transliteration": "Dhanyavaad",
+          "category": "Politeness"
+        },
+        {
+          "en": "Please",
+          "target": "कृपया",
+          "transliteration": "Kripaya",
+          "category": "Politeness"
+        },
+        {
+          "en": "Yes",
+          "target": "हाँ",
+          "transliteration": "Haan",
+          "category": "Basics"
+        },
+        {
+          "en": "No",
+          "target": "नहीं",
+          "transliteration": "Nahin",
+          "category": "Basics"
+        },
+        {
+          "en": "Good morning",
+          "target": "सुप्रभात",
+          "transliteration": "Suprabhat",
+          "category": "Greetings"
+        },
+        {
+          "en": "Good night",
+          "target": "शुभ रात्रि",
+          "transliteration": "Shubh ratri",
+          "category": "Greetings"
+        },
+        {
+          "en": "How are you?",
+          "target": "आप कैसे हैं?",
+          "transliteration": "Aap kaise hain?",
+          "category": "Greetings"
+        },
+        {
+          "en": "I am fine",
+          "target": "मैं ठीक हूँ",
+          "transliteration": "Main theek hoon",
+          "category": "Greetings"
+        },
+        {
+          "en": "What is your name?",
+          "target": "आपका नाम क्या है?",
+          "transliteration": "Aapka naam kya hai?",
+          "category": "Greetings"
+        },
+        {
+          "en": "My name is…",
+          "target": "मेरा नाम … है",
+          "transliteration": "Mera naam … hai",
+          "category": "Greetings"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "आपसे मिलकर खुशी हुई",
+          "transliteration": "Aapse milkar khushi hui",
+          "category": "Greetings"
+        },
+        {
+          "en": "Excuse me",
+          "target": "माफ़ कीजिए",
+          "transliteration": "Maaf kijiye",
+          "category": "Politeness"
+        },
+        {
+          "en": "Sorry",
+          "target": "क्षमा करें",
+          "transliteration": "Kshama karen",
+          "category": "Politeness"
+        },
+        {
+          "en": "You're welcome",
+          "target": "आपका स्वागत है",
+          "transliteration": "Aapka swagat hai",
+          "category": "Politeness"
+        },
+        {
+          "en": "Help",
+          "target": "मदद",
+          "transliteration": "Madad",
+          "category": "Emergency"
+        },
+        {
+          "en": "Water",
+          "target": "पानी",
+          "transliteration": "Paani",
+          "category": "Essentials"
+        },
+        {
+          "en": "Food",
+          "target": "खाना",
+          "transliteration": "Khana",
+          "category": "Essentials"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "स्टेशन कहाँ है?",
+          "transliteration": "Station kahan hai?",
+          "category": "Travel"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "इसकी कीमत क्या है?",
+          "transliteration": "Iski keemat kya hai?",
+          "category": "Shopping"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "मुझे डॉक्टर चाहिए",
+          "transliteration": "Mujhe doctor chahiye",
+          "category": "Emergency"
+        },
+        {
+          "en": "Call the police",
+          "target": "पुलिस को बुलाओ",
+          "transliteration": "Police ko bulao",
+          "category": "Emergency"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "बाथरूम कहाँ है?",
+          "transliteration": "Bathroom kahan hai?",
+          "category": "Travel"
+        },
+        {
+          "en": "Left",
+          "target": "बाएँ",
+          "transliteration": "Baayen",
+          "category": "Directions"
+        },
+        {
+          "en": "Right",
+          "target": "दाएँ",
+          "transliteration": "Daayen",
+          "category": "Directions"
+        },
+        {
+          "en": "Straight ahead",
+          "target": "सीधे आगे",
+          "transliteration": "Seedhe aage",
+          "category": "Directions"
+        },
+        {
+          "en": "Today",
+          "target": "आज",
+          "transliteration": "Aaj",
+          "category": "Time"
+        },
+        {
+          "en": "Tomorrow",
+          "target": "कल",
+          "transliteration": "Kal",
+          "category": "Time"
+        },
+        {
+          "en": "Yesterday",
+          "target": "कल",
+          "transliteration": "Kal (past)",
+          "category": "Time"
+        },
+        {
+          "en": "Open",
+          "target": "खुला",
+          "transliteration": "Khula",
+          "category": "Places"
+        },
+        {
+          "en": "Closed",
+          "target": "बंद",
+          "transliteration": "Band",
+          "category": "Places"
+        },
+        {
+          "en": "Hospital",
+          "target": "अस्पताल",
+          "transliteration": "Aspatal",
+          "category": "Emergency"
+        },
+        {
+          "en": "Hotel",
+          "target": "होटल",
+          "transliteration": "Hotel",
+          "category": "Travel"
+        },
+        {
+          "en": "Ticket",
+          "target": "टिकट",
+          "transliteration": "Ticket",
+          "category": "Travel"
+        },
+        {
+          "en": "Train",
+          "target": "ट्रेन",
+          "transliteration": "Train",
+          "category": "Travel"
+        },
+        {
+          "en": "Bus",
+          "target": "बस",
+          "transliteration": "Bus",
+          "category": "Travel"
+        },
+        {
+          "en": "Taxi",
+          "target": "टैक्सी",
+          "transliteration": "Taxi",
+          "category": "Travel"
+        },
+        {
+          "en": "Airport",
+          "target": "हवाई अड्डा",
+          "transliteration": "Hawai adda",
+          "category": "Travel"
+        },
+        {
+          "en": "Phone",
+          "target": "फ़ोन",
+          "transliteration": "Phone",
+          "category": "Essentials"
+        },
+        {
+          "en": "Water bottle",
+          "target": "पानी की बोतल",
+          "transliteration": "Paani ki bottle",
+          "category": "Essentials"
+        },
+        {
+          "en": "I don't understand",
+          "target": "मुझे समझ नहीं आया",
+          "transliteration": "Mujhe samajh nahin aaya",
+          "category": "Conversation"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "क्या आप अंग्रेज़ी बोलते हैं?",
+          "transliteration": "Kya aap angrezi bolte hain?",
+          "category": "Conversation"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "कृपया धीरे बोलें",
+          "transliteration": "Kripaya dheere bolen",
+          "category": "Conversation"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "क्या आप मेरी मदद कर सकते हैं?",
+          "transliteration": "Kya aap meri madad kar sakte hain?",
+          "category": "Conversation"
+        },
+        {
+          "en": "I am lost",
+          "target": "मैं खो गया हूँ",
+          "transliteration": "Main kho gaya hoon",
+          "category": "Travel"
+        },
+        {
+          "en": "One",
+          "target": "एक",
+          "transliteration": "Ek",
+          "category": "Numbers"
+        },
+        {
+          "en": "Two",
+          "target": "दो",
+          "transliteration": "Do",
+          "category": "Numbers"
+        },
+        {
+          "en": "Three",
+          "target": "तीन",
+          "transliteration": "Teen",
+          "category": "Numbers"
+        },
+        {
+          "en": "Ten",
+          "target": "दस",
+          "transliteration": "Das",
+          "category": "Numbers"
+        },
+        {
+          "en": "Hundred",
+          "target": "सौ",
+          "transliteration": "Sau",
+          "category": "Numbers"
+        },
+        {
+          "en": "Friend",
+          "target": "मित्र",
+          "transliteration": "Mitra",
+          "category": "People"
+        },
+        {
+          "en": "Family",
+          "target": "परिवार",
+          "transliteration": "Parivar",
+          "category": "People"
+        },
+        {
+          "en": "Mother",
+          "target": "माँ",
+          "transliteration": "Maa",
+          "category": "People"
+        },
+        {
+          "en": "Father",
+          "target": "पिता",
+          "transliteration": "Pita",
+          "category": "People"
+        },
+        {
+          "en": "Child",
+          "target": "बच्चा",
+          "transliteration": "Baccha",
+          "category": "People"
+        },
+        {
+          "en": "Teacher",
+          "target": "शिक्षक",
+          "transliteration": "Shikshak",
+          "category": "People"
+        },
+        {
+          "en": "Book",
+          "target": "किताब",
+          "transliteration": "Kitaab",
+          "category": "School"
+        },
+        {
+          "en": "School",
+          "target": "स्कूल",
+          "transliteration": "School",
+          "category": "School"
+        },
+        {
+          "en": "Work",
+          "target": "काम",
+          "transliteration": "Kaam",
+          "category": "Work"
+        },
+        {
+          "en": "Home",
+          "target": "घर",
+          "transliteration": "Ghar",
+          "category": "Places"
+        }
       ],
       "sentences": [
-        {"en": "How are you today?", "target": "आज आप कैसे हैं?", "transliteration": "Aaj aap kaise hain?"},
-        {"en": "I am learning Hindi.", "target": "मैं हिन्दी सीख रहा हूँ।", "transliteration": "Main Hindi seekh raha hoon."}
+        {
+          "en": "How are you?",
+          "target": "आप कैसे हैं?",
+          "transliteration": "Aap kaise hain?"
+        },
+        {
+          "en": "I am fine",
+          "target": "मैं ठीक हूँ",
+          "transliteration": "Main theek hoon"
+        },
+        {
+          "en": "What is your name?",
+          "target": "आपका नाम क्या है?",
+          "transliteration": "Aapka naam kya hai?"
+        },
+        {
+          "en": "My name is…",
+          "target": "मेरा नाम … है",
+          "transliteration": "Mera naam … hai"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "आपसे मिलकर खुशी हुई",
+          "transliteration": "Aapse milkar khushi hui"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "स्टेशन कहाँ है?",
+          "transliteration": "Station kahan hai?"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "इसकी कीमत क्या है?",
+          "transliteration": "Iski keemat kya hai?"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "मुझे डॉक्टर चाहिए",
+          "transliteration": "Mujhe doctor chahiye"
+        },
+        {
+          "en": "Call the police",
+          "target": "पुलिस को बुलाओ",
+          "transliteration": "Police ko bulao"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "बाथरूम कहाँ है?",
+          "transliteration": "Bathroom kahan hai?"
+        },
+        {
+          "en": "I don't understand",
+          "target": "मुझे समझ नहीं आया",
+          "transliteration": "Mujhe samajh nahin aaya"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "क्या आप अंग्रेज़ी बोलते हैं?",
+          "transliteration": "Kya aap angrezi bolte hain?"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "कृपया धीरे बोलें",
+          "transliteration": "Kripaya dheere bolen"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "क्या आप मेरी मदद कर सकते हैं?",
+          "transliteration": "Kya aap meri madad kar sakte hain?"
+        },
+        {
+          "en": "I am lost",
+          "target": "मैं खो गया हूँ",
+          "transliteration": "Main kho gaya hoon"
+        }
       ]
     },
     "es": {
       "vocabulary": [
-        {"en": "Hello", "target": "Hola", "transliteration": "Hola", "category": "Greetings"},
-        {"en": "Thank you", "target": "Gracias", "transliteration": "Gracias", "category": "Politeness"},
-        {"en": "Please", "target": "Por favor", "transliteration": "Por favor", "category": "Politeness"},
-        {"en": "Water", "target": "Agua", "transliteration": "Agua", "category": "Essentials"},
-        {"en": "Excuse me", "target": "Disculpe", "transliteration": "Disculpe", "category": "Politeness"},
-        {"en": "Where is the hospital?", "target": "¿Dónde está el hospital?", "transliteration": "Donde esta el hospital?", "category": "Travel"}
+        {
+          "en": "Hello",
+          "target": "Hola",
+          "transliteration": "O-la",
+          "category": "Greetings"
+        },
+        {
+          "en": "Thank you",
+          "target": "Gracias",
+          "transliteration": "Gra-syas",
+          "category": "Politeness"
+        },
+        {
+          "en": "Please",
+          "target": "Por favor",
+          "transliteration": "Por fa-vor",
+          "category": "Politeness"
+        },
+        {
+          "en": "Yes",
+          "target": "Sí",
+          "transliteration": "See",
+          "category": "Basics"
+        },
+        {
+          "en": "No",
+          "target": "No",
+          "transliteration": "No",
+          "category": "Basics"
+        },
+        {
+          "en": "Good morning",
+          "target": "Buenos días",
+          "transliteration": "Bwe-nos dee-as",
+          "category": "Greetings"
+        },
+        {
+          "en": "Good night",
+          "target": "Buenas noches",
+          "transliteration": "Bwe-nas no-ches",
+          "category": "Greetings"
+        },
+        {
+          "en": "How are you?",
+          "target": "¿Cómo estás?",
+          "transliteration": "Ko-mo es-tas",
+          "category": "Greetings"
+        },
+        {
+          "en": "I am fine",
+          "target": "Estoy bien",
+          "transliteration": "Es-toy byen",
+          "category": "Greetings"
+        },
+        {
+          "en": "What is your name?",
+          "target": "¿Cómo te llamas?",
+          "transliteration": "Ko-mo te ya-mas",
+          "category": "Greetings"
+        },
+        {
+          "en": "My name is…",
+          "target": "Me llamo…",
+          "transliteration": "Me ya-mo",
+          "category": "Greetings"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "Mucho gusto",
+          "transliteration": "Moo-cho goos-to",
+          "category": "Greetings"
+        },
+        {
+          "en": "Excuse me",
+          "target": "Perdón",
+          "transliteration": "Per-don",
+          "category": "Politeness"
+        },
+        {
+          "en": "Sorry",
+          "target": "Lo siento",
+          "transliteration": "Lo syen-to",
+          "category": "Politeness"
+        },
+        {
+          "en": "You're welcome",
+          "target": "De nada",
+          "transliteration": "De na-da",
+          "category": "Politeness"
+        },
+        {
+          "en": "Help",
+          "target": "Ayuda",
+          "transliteration": "A-yu-da",
+          "category": "Emergency"
+        },
+        {
+          "en": "Water",
+          "target": "Agua",
+          "transliteration": "A-gwa",
+          "category": "Essentials"
+        },
+        {
+          "en": "Food",
+          "target": "Comida",
+          "transliteration": "Ko-mee-da",
+          "category": "Essentials"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "¿Dónde está la estación?",
+          "transliteration": "Don-de es-ta la es-ta-syon",
+          "category": "Travel"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "¿Cuánto cuesta?",
+          "transliteration": "Kwan-to kwes-ta",
+          "category": "Shopping"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "Necesito un médico",
+          "transliteration": "Ne-se-si-to un me-di-ko",
+          "category": "Emergency"
+        },
+        {
+          "en": "Call the police",
+          "target": "Llame a la policía",
+          "transliteration": "Ya-me a la po-li-see-a",
+          "category": "Emergency"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "¿Dónde está el baño?",
+          "transliteration": "Don-de es-ta el ba-nyo",
+          "category": "Travel"
+        },
+        {
+          "en": "Left",
+          "target": "Izquierda",
+          "transliteration": "Eeth-kyer-da",
+          "category": "Directions"
+        },
+        {
+          "en": "Right",
+          "target": "Derecha",
+          "transliteration": "De-re-cha",
+          "category": "Directions"
+        },
+        {
+          "en": "Straight ahead",
+          "target": "Todo recto",
+          "transliteration": "To-do rek-to",
+          "category": "Directions"
+        },
+        {
+          "en": "Today",
+          "target": "Hoy",
+          "transliteration": "Oy",
+          "category": "Time"
+        },
+        {
+          "en": "Tomorrow",
+          "target": "Mañana",
+          "transliteration": "Ma-nya-na",
+          "category": "Time"
+        },
+        {
+          "en": "Yesterday",
+          "target": "Ayer",
+          "transliteration": "A-yer",
+          "category": "Time"
+        },
+        {
+          "en": "Open",
+          "target": "Abierto",
+          "transliteration": "A-byer-to",
+          "category": "Places"
+        },
+        {
+          "en": "Closed",
+          "target": "Cerrado",
+          "transliteration": "Se-rra-do",
+          "category": "Places"
+        },
+        {
+          "en": "Hospital",
+          "target": "Hospital",
+          "transliteration": "Os-pi-tal",
+          "category": "Emergency"
+        },
+        {
+          "en": "Hotel",
+          "target": "Hotel",
+          "transliteration": "O-tel",
+          "category": "Travel"
+        },
+        {
+          "en": "Ticket",
+          "target": "Boleto",
+          "transliteration": "Bo-le-to",
+          "category": "Travel"
+        },
+        {
+          "en": "Train",
+          "target": "Tren",
+          "transliteration": "Tren",
+          "category": "Travel"
+        },
+        {
+          "en": "Bus",
+          "target": "Autobús",
+          "transliteration": "Au-to-bus",
+          "category": "Travel"
+        },
+        {
+          "en": "Taxi",
+          "target": "Taxi",
+          "transliteration": "Tak-si",
+          "category": "Travel"
+        },
+        {
+          "en": "Airport",
+          "target": "Aeropuerto",
+          "transliteration": "A-e-ro-pwer-to",
+          "category": "Travel"
+        },
+        {
+          "en": "Phone",
+          "target": "Teléfono",
+          "transliteration": "Te-le-fo-no",
+          "category": "Essentials"
+        },
+        {
+          "en": "Water bottle",
+          "target": "Botella de agua",
+          "transliteration": "Bo-te-ya de a-gwa",
+          "category": "Essentials"
+        },
+        {
+          "en": "I don't understand",
+          "target": "No entiendo",
+          "transliteration": "No en-tyen-do",
+          "category": "Conversation"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "¿Habla inglés?",
+          "transliteration": "A-bla in-gles",
+          "category": "Conversation"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "Hable más despacio",
+          "transliteration": "A-ble mas des-pa-syo",
+          "category": "Conversation"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "¿Puede ayudarme?",
+          "transliteration": "Pwe-de a-yu-dar-me",
+          "category": "Conversation"
+        },
+        {
+          "en": "I am lost",
+          "target": "Estoy perdido",
+          "transliteration": "Es-toy per-dee-do",
+          "category": "Travel"
+        },
+        {
+          "en": "One",
+          "target": "Uno",
+          "transliteration": "Oo-no",
+          "category": "Numbers"
+        },
+        {
+          "en": "Two",
+          "target": "Dos",
+          "transliteration": "Dos",
+          "category": "Numbers"
+        },
+        {
+          "en": "Three",
+          "target": "Tres",
+          "transliteration": "Tres",
+          "category": "Numbers"
+        },
+        {
+          "en": "Ten",
+          "target": "Diez",
+          "transliteration": "Dyes",
+          "category": "Numbers"
+        },
+        {
+          "en": "Hundred",
+          "target": "Cien",
+          "transliteration": "Syen",
+          "category": "Numbers"
+        },
+        {
+          "en": "Friend",
+          "target": "Amigo",
+          "transliteration": "A-mee-go",
+          "category": "People"
+        },
+        {
+          "en": "Family",
+          "target": "Familia",
+          "transliteration": "Fa-mee-lya",
+          "category": "People"
+        },
+        {
+          "en": "Mother",
+          "target": "Madre",
+          "transliteration": "Ma-dre",
+          "category": "People"
+        },
+        {
+          "en": "Father",
+          "target": "Padre",
+          "transliteration": "Pa-dre",
+          "category": "People"
+        },
+        {
+          "en": "Child",
+          "target": "Niño",
+          "transliteration": "Nee-nyo",
+          "category": "People"
+        },
+        {
+          "en": "Teacher",
+          "target": "Profesor",
+          "transliteration": "Pro-fe-sor",
+          "category": "People"
+        },
+        {
+          "en": "Book",
+          "target": "Libro",
+          "transliteration": "Lee-bro",
+          "category": "School"
+        },
+        {
+          "en": "School",
+          "target": "Escuela",
+          "transliteration": "Es-kwe-la",
+          "category": "School"
+        },
+        {
+          "en": "Work",
+          "target": "Trabajo",
+          "transliteration": "Tra-ba-ho",
+          "category": "Work"
+        },
+        {
+          "en": "Home",
+          "target": "Casa",
+          "transliteration": "Ka-sa",
+          "category": "Places"
+        }
       ],
       "sentences": [
-        {"en": "Good morning, nice to meet you.", "target": "Buenos días, mucho gusto.", "transliteration": "Buenos dias, mucho gusto."},
-        {"en": "Could you speak more slowly?", "target": "¿Podría hablar más despacio?", "transliteration": "Podria hablar mas despacio?"}
+        {
+          "en": "How are you?",
+          "target": "¿Cómo estás?",
+          "transliteration": "Ko-mo es-tas"
+        },
+        {
+          "en": "I am fine",
+          "target": "Estoy bien",
+          "transliteration": "Es-toy byen"
+        },
+        {
+          "en": "What is your name?",
+          "target": "¿Cómo te llamas?",
+          "transliteration": "Ko-mo te ya-mas"
+        },
+        {
+          "en": "My name is…",
+          "target": "Me llamo…",
+          "transliteration": "Me ya-mo"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "Mucho gusto",
+          "transliteration": "Moo-cho goos-to"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "¿Dónde está la estación?",
+          "transliteration": "Don-de es-ta la es-ta-syon"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "¿Cuánto cuesta?",
+          "transliteration": "Kwan-to kwes-ta"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "Necesito un médico",
+          "transliteration": "Ne-se-si-to un me-di-ko"
+        },
+        {
+          "en": "Call the police",
+          "target": "Llame a la policía",
+          "transliteration": "Ya-me a la po-li-see-a"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "¿Dónde está el baño?",
+          "transliteration": "Don-de es-ta el ba-nyo"
+        },
+        {
+          "en": "I don't understand",
+          "target": "No entiendo",
+          "transliteration": "No en-tyen-do"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "¿Habla inglés?",
+          "transliteration": "A-bla in-gles"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "Hable más despacio",
+          "transliteration": "A-ble mas des-pa-syo"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "¿Puede ayudarme?",
+          "transliteration": "Pwe-de a-yu-dar-me"
+        },
+        {
+          "en": "I am lost",
+          "target": "Estoy perdido",
+          "transliteration": "Es-toy per-dee-do"
+        }
       ]
     },
     "fr": {
       "vocabulary": [
-        {"en": "Hello", "target": "Bonjour", "transliteration": "Bonjour", "category": "Greetings"},
-        {"en": "Thank you", "target": "Merci", "transliteration": "Merci", "category": "Politeness"},
-        {"en": "Please", "target": "S'il vous plaît", "transliteration": "S'il vous plait", "category": "Politeness"},
-        {"en": "Water", "target": "Eau", "transliteration": "Eau", "category": "Essentials"},
-        {"en": "Yes / No", "target": "Oui / Non", "transliteration": "Oui / Non", "category": "Basics"},
-        {"en": "I do not understand", "target": "Je ne comprends pas", "transliteration": "Je ne comprends pas", "category": "Conversation"}
+        {
+          "en": "Hello",
+          "target": "Bonjour",
+          "transliteration": "Bon-zhoor",
+          "category": "Greetings"
+        },
+        {
+          "en": "Thank you",
+          "target": "Merci",
+          "transliteration": "Mer-see",
+          "category": "Politeness"
+        },
+        {
+          "en": "Please",
+          "target": "S'il vous plaît",
+          "transliteration": "Seel voo play",
+          "category": "Politeness"
+        },
+        {
+          "en": "Yes",
+          "target": "Oui",
+          "transliteration": "Wee",
+          "category": "Basics"
+        },
+        {
+          "en": "No",
+          "target": "Non",
+          "transliteration": "Non",
+          "category": "Basics"
+        },
+        {
+          "en": "Good morning",
+          "target": "Bonjour",
+          "transliteration": "Bon-zhoor",
+          "category": "Greetings"
+        },
+        {
+          "en": "Good night",
+          "target": "Bonne nuit",
+          "transliteration": "Bon nwee",
+          "category": "Greetings"
+        },
+        {
+          "en": "How are you?",
+          "target": "Comment allez-vous?",
+          "transliteration": "Ko-mon ta-lay voo",
+          "category": "Greetings"
+        },
+        {
+          "en": "I am fine",
+          "target": "Je vais bien",
+          "transliteration": "Zhuh veh byan",
+          "category": "Greetings"
+        },
+        {
+          "en": "What is your name?",
+          "target": "Comment vous appelez-vous?",
+          "transliteration": "Ko-mon voo za-play voo",
+          "category": "Greetings"
+        },
+        {
+          "en": "My name is…",
+          "target": "Je m'appelle…",
+          "transliteration": "Zhuh ma-pell",
+          "category": "Greetings"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "Enchanté",
+          "transliteration": "On-shon-tay",
+          "category": "Greetings"
+        },
+        {
+          "en": "Excuse me",
+          "target": "Excusez-moi",
+          "transliteration": "Ex-ku-zay mwa",
+          "category": "Politeness"
+        },
+        {
+          "en": "Sorry",
+          "target": "Désolé",
+          "transliteration": "Day-zo-lay",
+          "category": "Politeness"
+        },
+        {
+          "en": "You're welcome",
+          "target": "De rien",
+          "transliteration": "Duh ryan",
+          "category": "Politeness"
+        },
+        {
+          "en": "Help",
+          "target": "Au secours",
+          "transliteration": "O suh-koor",
+          "category": "Emergency"
+        },
+        {
+          "en": "Water",
+          "target": "Eau",
+          "transliteration": "O",
+          "category": "Essentials"
+        },
+        {
+          "en": "Food",
+          "target": "Nourriture",
+          "transliteration": "Noo-ree-tur",
+          "category": "Essentials"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "Où est la gare?",
+          "transliteration": "Oo eh la gar",
+          "category": "Travel"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "Combien ça coûte?",
+          "transliteration": "Kom-byan sa koot",
+          "category": "Shopping"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "J'ai besoin d'un médecin",
+          "transliteration": "Zhay buh-zwan dun may-dsan",
+          "category": "Emergency"
+        },
+        {
+          "en": "Call the police",
+          "target": "Appelez la police",
+          "transliteration": "A-play la po-lees",
+          "category": "Emergency"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "Où sont les toilettes?",
+          "transliteration": "Oo son lay twa-let",
+          "category": "Travel"
+        },
+        {
+          "en": "Left",
+          "target": "Gauche",
+          "transliteration": "Gohsh",
+          "category": "Directions"
+        },
+        {
+          "en": "Right",
+          "target": "Droite",
+          "transliteration": "Drwat",
+          "category": "Directions"
+        },
+        {
+          "en": "Straight ahead",
+          "target": "Tout droit",
+          "transliteration": "Too drwa",
+          "category": "Directions"
+        },
+        {
+          "en": "Today",
+          "target": "Aujourd'hui",
+          "transliteration": "O-zhoor-dwee",
+          "category": "Time"
+        },
+        {
+          "en": "Tomorrow",
+          "target": "Demain",
+          "transliteration": "Duh-man",
+          "category": "Time"
+        },
+        {
+          "en": "Yesterday",
+          "target": "Hier",
+          "transliteration": "Yair",
+          "category": "Time"
+        },
+        {
+          "en": "Open",
+          "target": "Ouvert",
+          "transliteration": "Oo-vair",
+          "category": "Places"
+        },
+        {
+          "en": "Closed",
+          "target": "Fermé",
+          "transliteration": "Fer-may",
+          "category": "Places"
+        },
+        {
+          "en": "Hospital",
+          "target": "Hôpital",
+          "transliteration": "O-pee-tal",
+          "category": "Emergency"
+        },
+        {
+          "en": "Hotel",
+          "target": "Hôtel",
+          "transliteration": "O-tel",
+          "category": "Travel"
+        },
+        {
+          "en": "Ticket",
+          "target": "Billet",
+          "transliteration": "Bee-yay",
+          "category": "Travel"
+        },
+        {
+          "en": "Train",
+          "target": "Train",
+          "transliteration": "Tran",
+          "category": "Travel"
+        },
+        {
+          "en": "Bus",
+          "target": "Bus",
+          "transliteration": "Bus",
+          "category": "Travel"
+        },
+        {
+          "en": "Taxi",
+          "target": "Taxi",
+          "transliteration": "Tak-see",
+          "category": "Travel"
+        },
+        {
+          "en": "Airport",
+          "target": "Aéroport",
+          "transliteration": "A-ay-ro-por",
+          "category": "Travel"
+        },
+        {
+          "en": "Phone",
+          "target": "Téléphone",
+          "transliteration": "Tay-lay-fon",
+          "category": "Essentials"
+        },
+        {
+          "en": "Water bottle",
+          "target": "Bouteille d'eau",
+          "transliteration": "Boo-tay do",
+          "category": "Essentials"
+        },
+        {
+          "en": "I don't understand",
+          "target": "Je ne comprends pas",
+          "transliteration": "Zhuh nuh kom-pron pa",
+          "category": "Conversation"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "Parlez-vous anglais?",
+          "transliteration": "Par-lay voo on-glay",
+          "category": "Conversation"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "Parlez lentement",
+          "transliteration": "Par-lay lon-tuh-mon",
+          "category": "Conversation"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "Pouvez-vous m'aider?",
+          "transliteration": "Poo-vay voo may-day",
+          "category": "Conversation"
+        },
+        {
+          "en": "I am lost",
+          "target": "Je suis perdu",
+          "transliteration": "Zhuh swee per-du",
+          "category": "Travel"
+        },
+        {
+          "en": "One",
+          "target": "Un",
+          "transliteration": "Uh",
+          "category": "Numbers"
+        },
+        {
+          "en": "Two",
+          "target": "Deux",
+          "transliteration": "Duh",
+          "category": "Numbers"
+        },
+        {
+          "en": "Three",
+          "target": "Trois",
+          "transliteration": "Trwa",
+          "category": "Numbers"
+        },
+        {
+          "en": "Ten",
+          "target": "Dix",
+          "transliteration": "Dees",
+          "category": "Numbers"
+        },
+        {
+          "en": "Hundred",
+          "target": "Cent",
+          "transliteration": "Son",
+          "category": "Numbers"
+        },
+        {
+          "en": "Friend",
+          "target": "Ami",
+          "transliteration": "A-mee",
+          "category": "People"
+        },
+        {
+          "en": "Family",
+          "target": "Famille",
+          "transliteration": "Fa-mee",
+          "category": "People"
+        },
+        {
+          "en": "Mother",
+          "target": "Mère",
+          "transliteration": "Mair",
+          "category": "People"
+        },
+        {
+          "en": "Father",
+          "target": "Père",
+          "transliteration": "Pair",
+          "category": "People"
+        },
+        {
+          "en": "Child",
+          "target": "Enfant",
+          "transliteration": "On-fon",
+          "category": "People"
+        },
+        {
+          "en": "Teacher",
+          "target": "Professeur",
+          "transliteration": "Pro-feh-suhr",
+          "category": "People"
+        },
+        {
+          "en": "Book",
+          "target": "Livre",
+          "transliteration": "Leevr",
+          "category": "School"
+        },
+        {
+          "en": "School",
+          "target": "École",
+          "transliteration": "Ay-kol",
+          "category": "School"
+        },
+        {
+          "en": "Work",
+          "target": "Travail",
+          "transliteration": "Tra-vai",
+          "category": "Work"
+        },
+        {
+          "en": "Home",
+          "target": "Maison",
+          "transliteration": "Meh-zon",
+          "category": "Places"
+        }
       ],
       "sentences": [
-        {"en": "How much does this cost?", "target": "Combien ça coûte ?", "transliteration": "Combien ca coute ?"},
-        {"en": "Thank you for your help.", "target": "Merci pour votre aide.", "transliteration": "Merci pour votre aide."}
+        {
+          "en": "How are you?",
+          "target": "Comment allez-vous?",
+          "transliteration": "Ko-mon ta-lay voo"
+        },
+        {
+          "en": "I am fine",
+          "target": "Je vais bien",
+          "transliteration": "Zhuh veh byan"
+        },
+        {
+          "en": "What is your name?",
+          "target": "Comment vous appelez-vous?",
+          "transliteration": "Ko-mon voo za-play voo"
+        },
+        {
+          "en": "My name is…",
+          "target": "Je m'appelle…",
+          "transliteration": "Zhuh ma-pell"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "Enchanté",
+          "transliteration": "On-shon-tay"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "Où est la gare?",
+          "transliteration": "Oo eh la gar"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "Combien ça coûte?",
+          "transliteration": "Kom-byan sa koot"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "J'ai besoin d'un médecin",
+          "transliteration": "Zhay buh-zwan dun may-dsan"
+        },
+        {
+          "en": "Call the police",
+          "target": "Appelez la police",
+          "transliteration": "A-play la po-lees"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "Où sont les toilettes?",
+          "transliteration": "Oo son lay twa-let"
+        },
+        {
+          "en": "I don't understand",
+          "target": "Je ne comprends pas",
+          "transliteration": "Zhuh nuh kom-pron pa"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "Parlez-vous anglais?",
+          "transliteration": "Par-lay voo on-glay"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "Parlez lentement",
+          "transliteration": "Par-lay lon-tuh-mon"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "Pouvez-vous m'aider?",
+          "transliteration": "Poo-vay voo may-day"
+        },
+        {
+          "en": "I am lost",
+          "target": "Je suis perdu",
+          "transliteration": "Zhuh swee per-du"
+        }
       ]
     },
     "de": {
       "vocabulary": [
-        {"en": "Hello", "target": "Hallo", "transliteration": "Hallo", "category": "Greetings"},
-        {"en": "Thank you", "target": "Danke schön", "transliteration": "Danke schoen", "category": "Politeness"},
-        {"en": "Please", "target": "Bitte", "transliteration": "Bitte", "category": "Politeness"},
-        {"en": "Water", "target": "Wasser", "transliteration": "Wasser", "category": "Essentials"},
-        {"en": "Train station", "target": "Bahnhof", "transliteration": "Bahnhof", "category": "Travel"},
-        {"en": "Excuse me", "target": "Entschuldigung", "transliteration": "Entschuldigung", "category": "Politeness"}
+        {
+          "en": "Hello",
+          "target": "Hallo",
+          "transliteration": "Ha-lo",
+          "category": "Greetings"
+        },
+        {
+          "en": "Thank you",
+          "target": "Danke",
+          "transliteration": "Dan-keh",
+          "category": "Politeness"
+        },
+        {
+          "en": "Please",
+          "target": "Bitte",
+          "transliteration": "Bit-teh",
+          "category": "Politeness"
+        },
+        {
+          "en": "Yes",
+          "target": "Ja",
+          "transliteration": "Ya",
+          "category": "Basics"
+        },
+        {
+          "en": "No",
+          "target": "Nein",
+          "transliteration": "Nine",
+          "category": "Basics"
+        },
+        {
+          "en": "Good morning",
+          "target": "Guten Morgen",
+          "transliteration": "Goo-ten Mor-gen",
+          "category": "Greetings"
+        },
+        {
+          "en": "Good night",
+          "target": "Gute Nacht",
+          "transliteration": "Goo-teh Nakht",
+          "category": "Greetings"
+        },
+        {
+          "en": "How are you?",
+          "target": "Wie geht's?",
+          "transliteration": "Vee gates",
+          "category": "Greetings"
+        },
+        {
+          "en": "I am fine",
+          "target": "Mir geht's gut",
+          "transliteration": "Meer gates goot",
+          "category": "Greetings"
+        },
+        {
+          "en": "What is your name?",
+          "target": "Wie heißen Sie?",
+          "transliteration": "Vee high-sen zee",
+          "category": "Greetings"
+        },
+        {
+          "en": "My name is…",
+          "target": "Ich heiße…",
+          "transliteration": "Ikh high-seh",
+          "category": "Greetings"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "Freut mich",
+          "transliteration": "Froit mikh",
+          "category": "Greetings"
+        },
+        {
+          "en": "Excuse me",
+          "target": "Entschuldigung",
+          "transliteration": "Ent-shool-dee-goong",
+          "category": "Politeness"
+        },
+        {
+          "en": "Sorry",
+          "target": "Es tut mir leid",
+          "transliteration": "Es toot meer lite",
+          "category": "Politeness"
+        },
+        {
+          "en": "You're welcome",
+          "target": "Bitte schön",
+          "transliteration": "Bit-teh shurn",
+          "category": "Politeness"
+        },
+        {
+          "en": "Help",
+          "target": "Hilfe",
+          "transliteration": "Hil-feh",
+          "category": "Emergency"
+        },
+        {
+          "en": "Water",
+          "target": "Wasser",
+          "transliteration": "Vas-ser",
+          "category": "Essentials"
+        },
+        {
+          "en": "Food",
+          "target": "Essen",
+          "transliteration": "Es-sen",
+          "category": "Essentials"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "Wo ist der Bahnhof?",
+          "transliteration": "Vo ist der Bahn-hof",
+          "category": "Travel"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "Was kostet das?",
+          "transliteration": "Vas kos-tet das",
+          "category": "Shopping"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "Ich brauche einen Arzt",
+          "transliteration": "Ikh brow-kheh eye-nen Artst",
+          "category": "Emergency"
+        },
+        {
+          "en": "Call the police",
+          "target": "Rufen Sie die Polizei",
+          "transliteration": "Roo-fen zee dee Po-li-tsai",
+          "category": "Emergency"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "Wo ist die Toilette?",
+          "transliteration": "Vo ist dee Toa-let-teh",
+          "category": "Travel"
+        },
+        {
+          "en": "Left",
+          "target": "Links",
+          "transliteration": "Links",
+          "category": "Directions"
+        },
+        {
+          "en": "Right",
+          "target": "Rechts",
+          "transliteration": "Rekhts",
+          "category": "Directions"
+        },
+        {
+          "en": "Straight ahead",
+          "target": "Geradeaus",
+          "transliteration": "Geh-ra-deh-ows",
+          "category": "Directions"
+        },
+        {
+          "en": "Today",
+          "target": "Heute",
+          "transliteration": "Hoy-teh",
+          "category": "Time"
+        },
+        {
+          "en": "Tomorrow",
+          "target": "Morgen",
+          "transliteration": "Mor-gen",
+          "category": "Time"
+        },
+        {
+          "en": "Yesterday",
+          "target": "Gestern",
+          "transliteration": "Ges-tern",
+          "category": "Time"
+        },
+        {
+          "en": "Open",
+          "target": "Offen",
+          "transliteration": "Of-fen",
+          "category": "Places"
+        },
+        {
+          "en": "Closed",
+          "target": "Geschlossen",
+          "transliteration": "Geh-shlos-sen",
+          "category": "Places"
+        },
+        {
+          "en": "Hospital",
+          "target": "Krankenhaus",
+          "transliteration": "Kran-ken-house",
+          "category": "Emergency"
+        },
+        {
+          "en": "Hotel",
+          "target": "Hotel",
+          "transliteration": "Ho-tel",
+          "category": "Travel"
+        },
+        {
+          "en": "Ticket",
+          "target": "Fahrkarte",
+          "transliteration": "Fahr-kar-teh",
+          "category": "Travel"
+        },
+        {
+          "en": "Train",
+          "target": "Zug",
+          "transliteration": "Tsoog",
+          "category": "Travel"
+        },
+        {
+          "en": "Bus",
+          "target": "Bus",
+          "transliteration": "Bus",
+          "category": "Travel"
+        },
+        {
+          "en": "Taxi",
+          "target": "Taxi",
+          "transliteration": "Tak-see",
+          "category": "Travel"
+        },
+        {
+          "en": "Airport",
+          "target": "Flughafen",
+          "transliteration": "Floog-ha-fen",
+          "category": "Travel"
+        },
+        {
+          "en": "Phone",
+          "target": "Telefon",
+          "transliteration": "Te-le-fon",
+          "category": "Essentials"
+        },
+        {
+          "en": "Water bottle",
+          "target": "Wasserflasche",
+          "transliteration": "Vas-ser-fla-sheh",
+          "category": "Essentials"
+        },
+        {
+          "en": "I don't understand",
+          "target": "Ich verstehe nicht",
+          "transliteration": "Ikh fer-shtay-eh nikht",
+          "category": "Conversation"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "Sprechen Sie Englisch?",
+          "transliteration": "Shprekhen zee Eng-lish",
+          "category": "Conversation"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "Bitte sprechen Sie langsam",
+          "transliteration": "Bit-teh shprekhen zee lang-zam",
+          "category": "Conversation"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "Können Sie mir helfen?",
+          "transliteration": "Kur-nen zee meer hel-fen",
+          "category": "Conversation"
+        },
+        {
+          "en": "I am lost",
+          "target": "Ich habe mich verlaufen",
+          "transliteration": "Ikh ha-beh mikh fer-low-fen",
+          "category": "Travel"
+        },
+        {
+          "en": "One",
+          "target": "Eins",
+          "transliteration": "Ayns",
+          "category": "Numbers"
+        },
+        {
+          "en": "Two",
+          "target": "Zwei",
+          "transliteration": "Tsvai",
+          "category": "Numbers"
+        },
+        {
+          "en": "Three",
+          "target": "Drei",
+          "transliteration": "Dry",
+          "category": "Numbers"
+        },
+        {
+          "en": "Ten",
+          "target": "Zehn",
+          "transliteration": "Tsayn",
+          "category": "Numbers"
+        },
+        {
+          "en": "Hundred",
+          "target": "Hundert",
+          "transliteration": "Hoon-dert",
+          "category": "Numbers"
+        },
+        {
+          "en": "Friend",
+          "target": "Freund",
+          "transliteration": "Froynt",
+          "category": "People"
+        },
+        {
+          "en": "Family",
+          "target": "Familie",
+          "transliteration": "Fa-mee-lee-eh",
+          "category": "People"
+        },
+        {
+          "en": "Mother",
+          "target": "Mutter",
+          "transliteration": "Moot-ter",
+          "category": "People"
+        },
+        {
+          "en": "Father",
+          "target": "Vater",
+          "transliteration": "Fa-ter",
+          "category": "People"
+        },
+        {
+          "en": "Child",
+          "target": "Kind",
+          "transliteration": "Kint",
+          "category": "People"
+        },
+        {
+          "en": "Teacher",
+          "target": "Lehrer",
+          "transliteration": "Lay-rer",
+          "category": "People"
+        },
+        {
+          "en": "Book",
+          "target": "Buch",
+          "transliteration": "Bookh",
+          "category": "School"
+        },
+        {
+          "en": "School",
+          "target": "Schule",
+          "transliteration": "Shoo-leh",
+          "category": "School"
+        },
+        {
+          "en": "Work",
+          "target": "Arbeit",
+          "transliteration": "Ar-bite",
+          "category": "Work"
+        },
+        {
+          "en": "Home",
+          "target": "Zuhause",
+          "transliteration": "Tsoo-how-zeh",
+          "category": "Places"
+        }
       ],
       "sentences": [
-        {"en": "Where is the exit?", "target": "Wo ist der Ausgang?", "transliteration": "Wo ist der Ausgang?"},
-        {"en": "I need assistance.", "target": "Ich brauche Hilfe.", "transliteration": "Ich brauche Hilfe."}
-      ]
-    },
-    "bn": {
-      "vocabulary": [
-        {"en": "Hello", "target": "নমস্কার", "transliteration": "Nomoshkar", "category": "Greetings"},
-        {"en": "Thank you", "target": "ধন্যবাদ", "transliteration": "Dhonnobad", "category": "Politeness"},
-        {"en": "Water", "target": "জল", "transliteration": "Jol", "category": "Essentials"},
-        {"en": "Please help", "target": "দয়া করে সাহায্য করুন", "transliteration": "Doya kore sahajjo korun", "category": "Emergency"}
-      ],
-      "sentences": [
-        {"en": "How are you?", "target": "আপনি কেমন আছেন?", "transliteration": "Apni kemon achen?"}
+        {
+          "en": "How are you?",
+          "target": "Wie geht's?",
+          "transliteration": "Vee gates"
+        },
+        {
+          "en": "I am fine",
+          "target": "Mir geht's gut",
+          "transliteration": "Meer gates goot"
+        },
+        {
+          "en": "What is your name?",
+          "target": "Wie heißen Sie?",
+          "transliteration": "Vee high-sen zee"
+        },
+        {
+          "en": "My name is…",
+          "target": "Ich heiße…",
+          "transliteration": "Ikh high-seh"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "Freut mich",
+          "transliteration": "Froit mikh"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "Wo ist der Bahnhof?",
+          "transliteration": "Vo ist der Bahn-hof"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "Was kostet das?",
+          "transliteration": "Vas kos-tet das"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "Ich brauche einen Arzt",
+          "transliteration": "Ikh brow-kheh eye-nen Artst"
+        },
+        {
+          "en": "Call the police",
+          "target": "Rufen Sie die Polizei",
+          "transliteration": "Roo-fen zee dee Po-li-tsai"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "Wo ist die Toilette?",
+          "transliteration": "Vo ist dee Toa-let-teh"
+        },
+        {
+          "en": "I don't understand",
+          "target": "Ich verstehe nicht",
+          "transliteration": "Ikh fer-shtay-eh nikht"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "Sprechen Sie Englisch?",
+          "transliteration": "Shprekhen zee Eng-lish"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "Bitte sprechen Sie langsam",
+          "transliteration": "Bit-teh shprekhen zee lang-zam"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "Können Sie mir helfen?",
+          "transliteration": "Kur-nen zee meer hel-fen"
+        },
+        {
+          "en": "I am lost",
+          "target": "Ich habe mich verlaufen",
+          "transliteration": "Ikh ha-beh mikh fer-low-fen"
+        }
       ]
     },
     "mr": {
       "vocabulary": [
-        {"en": "Hello", "target": "नमस्कार", "transliteration": "Namaskar", "category": "Greetings"},
-        {"en": "Thank you", "target": "धन्यवाद", "transliteration": "Dhanyavaad", "category": "Politeness"},
-        {"en": "Water", "target": "पाणी", "transliteration": "Paani", "category": "Essentials"},
-        {"en": "Please", "target": "कृपया", "transliteration": "Kripaya", "category": "Politeness"}
+        {
+          "en": "Hello",
+          "target": "नमस्कार",
+          "transliteration": "Namaskar",
+          "category": "Greetings"
+        },
+        {
+          "en": "Thank you",
+          "target": "धन्यवाद",
+          "transliteration": "Dhanyavad",
+          "category": "Politeness"
+        },
+        {
+          "en": "Please",
+          "target": "कृपया",
+          "transliteration": "Krupaya",
+          "category": "Politeness"
+        },
+        {
+          "en": "Yes",
+          "target": "होय",
+          "transliteration": "Hoy",
+          "category": "Basics"
+        },
+        {
+          "en": "No",
+          "target": "नाही",
+          "transliteration": "Nahi",
+          "category": "Basics"
+        },
+        {
+          "en": "Good morning",
+          "target": "शुभ सकाळ",
+          "transliteration": "Shubh sakal",
+          "category": "Greetings"
+        },
+        {
+          "en": "Good night",
+          "target": "शुभ रात्री",
+          "transliteration": "Shubh ratri",
+          "category": "Greetings"
+        },
+        {
+          "en": "How are you?",
+          "target": "तुम्ही कसे आहात?",
+          "transliteration": "Tumhi kase ahat?",
+          "category": "Greetings"
+        },
+        {
+          "en": "I am fine",
+          "target": "मी ठीक आहे",
+          "transliteration": "Mi theek aahe",
+          "category": "Greetings"
+        },
+        {
+          "en": "What is your name?",
+          "target": "तुमचे नाव काय आहे?",
+          "transliteration": "Tumche naav kay aahe?",
+          "category": "Greetings"
+        },
+        {
+          "en": "My name is…",
+          "target": "माझे नाव … आहे",
+          "transliteration": "Mazhe naav … aahe",
+          "category": "Greetings"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "भेटून आनंद झाला",
+          "transliteration": "Bhetun anand zhala",
+          "category": "Greetings"
+        },
+        {
+          "en": "Excuse me",
+          "target": "माफ करा",
+          "transliteration": "Maaf kara",
+          "category": "Politeness"
+        },
+        {
+          "en": "Sorry",
+          "target": "क्षमा करा",
+          "transliteration": "Kshama kara",
+          "category": "Politeness"
+        },
+        {
+          "en": "You're welcome",
+          "target": "स्वागत आहे",
+          "transliteration": "Swagat aahe",
+          "category": "Politeness"
+        },
+        {
+          "en": "Help",
+          "target": "मदत",
+          "transliteration": "Madat",
+          "category": "Emergency"
+        },
+        {
+          "en": "Water",
+          "target": "पाणी",
+          "transliteration": "Paani",
+          "category": "Essentials"
+        },
+        {
+          "en": "Food",
+          "target": "जेवण",
+          "transliteration": "Jevan",
+          "category": "Essentials"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "स्टेशन कुठे आहे?",
+          "transliteration": "Station kuthe aahe?",
+          "category": "Travel"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "याची किंमत किती आहे?",
+          "transliteration": "Yachi kimat kiti aahe?",
+          "category": "Shopping"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "मला डॉक्टर हवा आहे",
+          "transliteration": "Mala doctor hava aahe",
+          "category": "Emergency"
+        },
+        {
+          "en": "Call the police",
+          "target": "पोलिसांना बोलवा",
+          "transliteration": "Polisanna bolava",
+          "category": "Emergency"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "स्वच्छतागृह कुठे आहे?",
+          "transliteration": "Swachhatagruh kuthe aahe?",
+          "category": "Travel"
+        },
+        {
+          "en": "Left",
+          "target": "डावीकडे",
+          "transliteration": "Davikade",
+          "category": "Directions"
+        },
+        {
+          "en": "Right",
+          "target": "उजवीकडे",
+          "transliteration": "Ujvikade",
+          "category": "Directions"
+        },
+        {
+          "en": "Straight ahead",
+          "target": "सरळ समोर",
+          "transliteration": "Saral samor",
+          "category": "Directions"
+        },
+        {
+          "en": "Today",
+          "target": "आज",
+          "transliteration": "Aaj",
+          "category": "Time"
+        },
+        {
+          "en": "Tomorrow",
+          "target": "उद्या",
+          "transliteration": "Udya",
+          "category": "Time"
+        },
+        {
+          "en": "Yesterday",
+          "target": "काल",
+          "transliteration": "Kaal",
+          "category": "Time"
+        },
+        {
+          "en": "Open",
+          "target": "उघडे",
+          "transliteration": "Ughade",
+          "category": "Places"
+        },
+        {
+          "en": "Closed",
+          "target": "बंद",
+          "transliteration": "Band",
+          "category": "Places"
+        },
+        {
+          "en": "Hospital",
+          "target": "रुग्णालय",
+          "transliteration": "Rugnalay",
+          "category": "Emergency"
+        },
+        {
+          "en": "Hotel",
+          "target": "हॉटेल",
+          "transliteration": "Hotel",
+          "category": "Travel"
+        },
+        {
+          "en": "Ticket",
+          "target": "तिकीट",
+          "transliteration": "Tikit",
+          "category": "Travel"
+        },
+        {
+          "en": "Train",
+          "target": "रेल्वे",
+          "transliteration": "Railway",
+          "category": "Travel"
+        },
+        {
+          "en": "Bus",
+          "target": "बस",
+          "transliteration": "Bus",
+          "category": "Travel"
+        },
+        {
+          "en": "Taxi",
+          "target": "टॅक्सी",
+          "transliteration": "Taxi",
+          "category": "Travel"
+        },
+        {
+          "en": "Airport",
+          "target": "विमानतळ",
+          "transliteration": "Vimantal",
+          "category": "Travel"
+        },
+        {
+          "en": "Phone",
+          "target": "फोन",
+          "transliteration": "Phone",
+          "category": "Essentials"
+        },
+        {
+          "en": "Water bottle",
+          "target": "पाण्याची बाटली",
+          "transliteration": "Panyachi batli",
+          "category": "Essentials"
+        },
+        {
+          "en": "I don't understand",
+          "target": "मला समजत नाही",
+          "transliteration": "Mala samajat nahi",
+          "category": "Conversation"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "तुम्ही इंग्रजी बोलता का?",
+          "transliteration": "Tumhi English bolta ka?",
+          "category": "Conversation"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "कृपया हळू बोला",
+          "transliteration": "Krupaya halu bola",
+          "category": "Conversation"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "तुम्ही मला मदत करू शकता का?",
+          "transliteration": "Tumhi mala madat karu shakta ka?",
+          "category": "Conversation"
+        },
+        {
+          "en": "I am lost",
+          "target": "मी हरवलो आहे",
+          "transliteration": "Mi haravlo aahe",
+          "category": "Travel"
+        },
+        {
+          "en": "One",
+          "target": "एक",
+          "transliteration": "Ek",
+          "category": "Numbers"
+        },
+        {
+          "en": "Two",
+          "target": "दोन",
+          "transliteration": "Don",
+          "category": "Numbers"
+        },
+        {
+          "en": "Three",
+          "target": "तीन",
+          "transliteration": "Teen",
+          "category": "Numbers"
+        },
+        {
+          "en": "Ten",
+          "target": "दहा",
+          "transliteration": "Daha",
+          "category": "Numbers"
+        },
+        {
+          "en": "Hundred",
+          "target": "शंभर",
+          "transliteration": "Shambhar",
+          "category": "Numbers"
+        },
+        {
+          "en": "Friend",
+          "target": "मित्र",
+          "transliteration": "Mitra",
+          "category": "People"
+        },
+        {
+          "en": "Family",
+          "target": "कुटुंब",
+          "transliteration": "Kutumb",
+          "category": "People"
+        },
+        {
+          "en": "Mother",
+          "target": "आई",
+          "transliteration": "Aai",
+          "category": "People"
+        },
+        {
+          "en": "Father",
+          "target": "वडील",
+          "transliteration": "Vadil",
+          "category": "People"
+        },
+        {
+          "en": "Child",
+          "target": "मूल",
+          "transliteration": "Mul",
+          "category": "People"
+        },
+        {
+          "en": "Teacher",
+          "target": "शिक्षक",
+          "transliteration": "Shikshak",
+          "category": "People"
+        },
+        {
+          "en": "Book",
+          "target": "पुस्तक",
+          "transliteration": "Pustak",
+          "category": "School"
+        },
+        {
+          "en": "School",
+          "target": "शाळा",
+          "transliteration": "Shala",
+          "category": "School"
+        },
+        {
+          "en": "Work",
+          "target": "काम",
+          "transliteration": "Kaam",
+          "category": "Work"
+        },
+        {
+          "en": "Home",
+          "target": "घर",
+          "transliteration": "Ghar",
+          "category": "Places"
+        }
       ],
       "sentences": [
-        {"en": "How are you?", "target": "तुम्ही कसे आहात?", "transliteration": "Tumhi kase aahat?"}
-      ]
-    },
-    "ta": {
-      "vocabulary": [
-        {"en": "Hello", "target": "வணக்கம்", "transliteration": "Vanakkam", "category": "Greetings"},
-        {"en": "Thank you", "target": "நன்றி", "transliteration": "Nandri", "category": "Politeness"},
-        {"en": "Water", "target": "தண்ணீர்", "transliteration": "Thanneer", "category": "Essentials"},
-        {"en": "Help", "target": "உதவி", "transliteration": "Udhavi", "category": "Emergency"}
-      ],
-      "sentences": [
-        {"en": "How are you?", "target": "நீங்கள் எப்படி இருக்கிறீர்கள்?", "transliteration": "Neengal eppadi irukkireergal?"}
-      ]
-    },
-    "te": {
-      "vocabulary": [
-        {"en": "Hello", "target": "నమస్కారం", "transliteration": "Namaskaram", "category": "Greetings"},
-        {"en": "Thank you", "target": "ధన్యవాదాలు", "transliteration": "Dhanyavaadalu", "category": "Politeness"},
-        {"en": "Water", "target": "నీరు", "transliteration": "Neeru", "category": "Essentials"},
-        {"en": "Help", "target": "సహాయం", "transliteration": "Sahaayam", "category": "Emergency"}
-      ],
-      "sentences": [
-        {"en": "How are you?", "target": "మీరు ఎలా ఉన్నారు?", "transliteration": "Meeru ela unnaru?"}
-      ]
-    },
-    "gu": {
-      "vocabulary": [
-        {"en": "Hello", "target": "નમસ્તે", "transliteration": "Namaste", "category": "Greetings"},
-        {"en": "Thank you", "target": "આભાર", "transliteration": "Aabhaar", "category": "Politeness"},
-        {"en": "Water", "target": "પાણી", "transliteration": "Paani", "category": "Essentials"},
-        {"en": "Help", "target": "મદદ", "transliteration": "Madad", "category": "Emergency"}
-      ],
-      "sentences": [
-        {"en": "How are you?", "target": "તમે કેમ છો?", "transliteration": "Tame kem cho?"}
-      ]
-    },
-    "pa": {
-      "vocabulary": [
-        {"en": "Hello", "target": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "transliteration": "Sat Sri Akaal", "category": "Greetings"},
-        {"en": "Thank you", "target": "ਧੰਨਵਾਦ", "transliteration": "Dhanvaad", "category": "Politeness"},
-        {"en": "Water", "target": "ਪਾਣੀ", "transliteration": "Paani", "category": "Essentials"},
-        {"en": "Help", "target": "ਮਦਦ", "transliteration": "Madad", "category": "Emergency"}
-      ],
-      "sentences": [
-        {"en": "How are you?", "target": "ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ?", "transliteration": "Tusi kiven ho?"}
+        {
+          "en": "How are you?",
+          "target": "तुम्ही कसे आहात?",
+          "transliteration": "Tumhi kase ahat?"
+        },
+        {
+          "en": "I am fine",
+          "target": "मी ठीक आहे",
+          "transliteration": "Mi theek aahe"
+        },
+        {
+          "en": "What is your name?",
+          "target": "तुमचे नाव काय आहे?",
+          "transliteration": "Tumche naav kay aahe?"
+        },
+        {
+          "en": "My name is…",
+          "target": "माझे नाव … आहे",
+          "transliteration": "Mazhe naav … aahe"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "भेटून आनंद झाला",
+          "transliteration": "Bhetun anand zhala"
+        },
+        {
+          "en": "Where is the station?",
+          "target": "स्टेशन कुठे आहे?",
+          "transliteration": "Station kuthe aahe?"
+        },
+        {
+          "en": "How much does this cost?",
+          "target": "याची किंमत किती आहे?",
+          "transliteration": "Yachi kimat kiti aahe?"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "मला डॉक्टर हवा आहे",
+          "transliteration": "Mala doctor hava aahe"
+        },
+        {
+          "en": "Call the police",
+          "target": "पोलिसांना बोलवा",
+          "transliteration": "Polisanna bolava"
+        },
+        {
+          "en": "Where is the bathroom?",
+          "target": "स्वच्छतागृह कुठे आहे?",
+          "transliteration": "Swachhatagruh kuthe aahe?"
+        },
+        {
+          "en": "I don't understand",
+          "target": "मला समजत नाही",
+          "transliteration": "Mala samajat nahi"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "तुम्ही इंग्रजी बोलता का?",
+          "transliteration": "Tumhi English bolta ka?"
+        },
+        {
+          "en": "Please speak slowly",
+          "target": "कृपया हळू बोला",
+          "transliteration": "Krupaya halu bola"
+        },
+        {
+          "en": "Can you help me?",
+          "target": "तुम्ही मला मदत करू शकता का?",
+          "transliteration": "Tumhi mala madat karu shakta ka?"
+        },
+        {
+          "en": "I am lost",
+          "target": "मी हरवलो आहे",
+          "transliteration": "Mi haravlo aahe"
+        }
       ]
     }
-  }
+  },
+  "version": "2.2.0",
+  "note": "50+ items per language for EchoLang Learning Studio"
 }

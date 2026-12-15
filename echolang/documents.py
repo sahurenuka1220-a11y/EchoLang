@@ -158,15 +158,35 @@ def _extract_docx(file_bytes: bytes, safe_name: str) -> DocumentExtractionResult
 
     doc = Document(io.BytesIO(file_bytes))
     blocks: list[str] = []
+
+    # Headers / footers (often contain real content)
+    try:
+        for section in doc.sections:
+            for hdr in (section.header, section.footer):
+                for para in hdr.paragraphs:
+                    txt = para.text.strip()
+                    if txt:
+                        blocks.append(txt)
+    except Exception:
+        pass
+
     for para in doc.paragraphs:
         txt = para.text.strip()
         if txt:
             blocks.append(txt)
+
     for table in doc.tables:
         for row in table.rows:
             row_cells = [c.text.strip() for c in row.cells if c.text.strip()]
             if row_cells:
                 blocks.append(" | ".join(row_cells))
+
+    # Deduplicate consecutive identical lines while preserving order
+    deduped: list[str] = []
+    for b in blocks:
+        if not deduped or deduped[-1] != b:
+            deduped.append(b)
+    blocks = deduped
 
     combined = "\n\n".join(blocks).strip()
     if not combined:

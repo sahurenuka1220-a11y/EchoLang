@@ -305,11 +305,20 @@ def render_text_translator(
 
     if input_text.strip() and src_lang == "auto":
         det = detect_language(input_text)
-        st.caption(
-            f"Live Language Detection: **{format_language_label(det.lang_code)}** "
-            f"(confidence ~{det.confidence * 100:.0f}%, method: {det.method}). "
-            "Override Source Language above if needed."
-        )
+        label = format_language_label(det.lang_code)
+        if det.confidence < 0.55:
+            st.warning(
+                f"Language detection is uncertain: **{label}** "
+                f"(~{det.confidence * 100:.0f}%, {det.method}). "
+                f"{det.notes} "
+                "Set **Source Language** manually (do not leave Auto) before translating."
+            )
+        else:
+            st.info(
+                f"Detected source: **{label}** "
+                f"(~{det.confidence * 100:.0f}%, method: {det.method}). "
+                "Change Source Language above if this is wrong."
+            )
 
     opt1, opt2, opt3 = st.columns(3)
     with opt1:
@@ -504,6 +513,7 @@ def render_camera_translator(
             index=0,
             format_func=_lang_format,
             key="cam_ocr_lang",
+            help="Language written ON the image (e.g. French for a Bienvenue sign). Not the translation target.",
         )
     with c2:
         tgt_lang = st.selectbox(
@@ -516,8 +526,10 @@ def render_camera_translator(
     with c3:
         ocr_backend = st.selectbox(
             "OCR Engine",
-            options=["auto", "easyocr", "tesseract"],
+            options=["easyocr", "auto", "tesseract"],
+            index=0,
             key="cam_ocr_backend",
+            help="Use EasyOCR for photos of signs/menus. Tesseract is better for clean scans.",
         )
 
     t_up, t_cam = st.tabs(["Upload Image", "Use Camera"])
@@ -543,7 +555,8 @@ def render_camera_translator(
     if img_bytes:
         st.image(img_bytes, caption=f"Input Image: {img_name}", width=420)
         if st.button("Extract Text (OCR)", key="cam_extract", type="primary"):
-            with st.spinner("Running OCR..."):
+            st.session_state.pop("cam_tr_res", None)
+            with st.spinner("Running OCR (EasyOCR may take a minute on first run)..."):
                 ocr_res = ocr_engine.extract_text(
                     img_bytes,
                     filename=img_name,
@@ -554,6 +567,8 @@ def render_camera_translator(
             st.session_state["cam_ocr_res"] = ocr_res
             if ocr_res.success:
                 st.session_state["cam_extracted_edit"] = ocr_res.extracted_text
+            else:
+                st.session_state.pop("cam_extracted_edit", None)
 
     ocr_res = st.session_state.get("cam_ocr_res")
     if ocr_res is not None:
@@ -577,6 +592,16 @@ def render_camera_translator(
                 else ""
             )
             st.success(f"Extracted via {ocr_res.backend}{conf_msg}.")
+            if "low-quality" in str(ocr_res.backend).lower():
+                st.warning(
+                    "OCR quality looks weak. Edit the text box to match the image "
+                    "before translating — wrong OCR text produces wrong translations."
+                )
+            st.caption(
+                "Always check the extracted text against the image. "
+                "For French/Spanish/Hindi signs, set **Image Text Language Hint** to that language "
+                "and prefer **OCR Engine = EasyOCR** for photos."
+            )
             edited_text = st.text_area(
                 "Extracted Text (editable before translation)",
                 height=130,
@@ -675,15 +700,37 @@ def render_document_translator(
                 f"Parsed **{ext_res.filename}** ({ext_res.file_type.upper()}, "
                 f"{ext_res.page_or_section_count} page(s)/section(s), {ext_res.char_count} chars)."
             )
+            if tr_res.success and ext_res.char_count and len(tr_res.translated_text) < max(20, ext_res.char_count * 0.15):
+                st.warning(
+                    "Translated output is much shorter than the extracted text. "
+                    "Scroll the translated preview / download the file to verify completeness, "
+                    "or retry with Source Language set manually (not Auto)."
+                )
+            if tr_res.success:
+                st.caption(
+                    f"Translation: {len(tr_res.translated_text)} chars · "
+                    f"backend {tr_res.backend} · chunks {tr_res.chunks_processed} · "
+                    f"model {tr_res.model_id or 'n/a'}"
+                )
+            st.caption(
+                f"Extracted **{len(ext_res.text)}** characters · "
+                f"Translated **{len(tr_res.translated_text) if tr_res.success else 0}** characters · "
+                f"Chunks processed: **{getattr(tr_res, 'chunks_processed', 0)}**"
+            )
             p1, p2 = st.columns(2)
             with p1:
-                st.text_area("Original Preview", value=ext_res.text[:3000], height=220, disabled=True)
+                st.text_area(
+                    "Original (full extracted text)",
+                    value=ext_res.text,
+                    height=260,
+                    key="doc_full_original",
+                )
             with p2:
                 st.text_area(
-                    "Translated Preview",
-                    value=tr_res.translated_text[:3000] if tr_res.success else "",
-                    height=220,
-                    disabled=True,
+                    "Translated (full text)",
+                    value=tr_res.translated_text if tr_res.success else "",
+                    height=260,
+                    key="doc_full_translated",
                 )
 
         render_translation_output_block(

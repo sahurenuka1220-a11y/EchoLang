@@ -308,7 +308,7 @@ LANGUAGES: dict[str, LanguageSpec] = {
 }
 
 
-TARGET_LANGUAGE_CODES: list[str] = [code for code in LANGUAGES if code != "en"]
+TARGET_LANGUAGE_CODES: list[str] = list(LANGUAGES.keys())  # includes English as target
 ALL_LANGUAGE_CODES: list[str] = list(LANGUAGES.keys())
 
 
