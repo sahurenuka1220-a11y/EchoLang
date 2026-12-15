@@ -6,18 +6,7 @@ import html
 
 import streamlit as st
 
-# Defined here so the app starts even if the package name conflicts with the
-# GitHub repo folder name "echolang" on Streamlit Cloud.
-__app_name__ = "EchoLang"
-__tagline__ = "Your Voice, Every Language, Zero Barriers"
-__version__ = "2.2.3"
-
-try:
-    from echolang import __app_name__ as _n, __tagline__ as _t, __version__ as _v
-    __app_name__, __tagline__, __version__ = _n, _t, _v
-except Exception:
-    pass
-
+from echolang import __app_name__, __tagline__, __version__
 from echolang.accessibility import PAGE_LABELS, parse_voice_command
 from echolang.cache import TranslationCache
 from echolang.config import EchoLangConfig, get_config
