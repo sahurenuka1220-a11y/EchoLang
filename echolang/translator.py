@@ -241,7 +241,7 @@ class TranslationEngine:
             with torch.no_grad():
                 outputs = model.generate(
                     **encoded,
-                    max_new_tokens=512,
+                    max_new_tokens=768,
                     num_beams=num_beams,
                     num_return_sequences=num_ret,
                     early_stopping=True,
@@ -314,7 +314,7 @@ class TranslationEngine:
                 outputs = model.generate(
                     **encoded,
                     forced_bos_token_id=forced_bos,
-                    max_new_tokens=512,
+                    max_new_tokens=768,
                     num_beams=4,
                     num_return_sequences=num_ret,
                     early_stopping=True,
@@ -548,6 +548,18 @@ class TranslationEngine:
         context_insight = self.analyze_context(
             cleaned, context_hint=context_hint, paraphrase_idioms=paraphrase_idioms
         )
+        # Surface uncertain auto-detection so the UI can warn the user
+        if detected is not None and detected.confidence < 0.55:
+            warn = (
+                f"Language detection is uncertain ({detected.lang_code}, "
+                f"{detected.confidence:.0%}, method={detected.method}). "
+                "If the translation looks wrong, set Source Language manually and retry."
+            )
+            context_insight.context_note = (
+                (context_insight.context_note + " " + warn).strip()
+                if context_insight.context_note
+                else warn
+            )
         text_for_model = context_insight.applied_paraphrase or cleaned
 
         if effective_src == tgt_spec.code:

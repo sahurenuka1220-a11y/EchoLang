@@ -191,17 +191,22 @@ class OCREngine:
     def _looks_plausible(text: str) -> bool:
         """Heuristic: real OCR should have letters and not mostly digits/noise."""
         cleaned = (text or "").strip()
-        if len(cleaned) < 2:
+        if len(cleaned) < 3:
             return False
         letters = sum(1 for c in cleaned if c.isalpha())
         digits = sum(1 for c in cleaned if c.isdigit())
-        if letters < 3:
+        alpha_words = [w for w in cleaned.replace("\n", " ").split() if any(ch.isalpha() for ch in w)]
+        if letters < 4:
             return False
-        if digits > letters * 2:
+        if digits >= letters:
+            return False  # e.g. "99 juin 2019" style noise
+        if len(alpha_words) < 1:
             return False
-        # Too many single-char lines often means noise
+        # Reject if most "words" are 1-2 chars (fragment noise)
+        if alpha_words and sum(1 for w in alpha_words if len(w) <= 2) > max(1, len(alpha_words) * 0.5):
+            return False
         lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
-        if lines and sum(1 for ln in lines if len(ln) <= 2) > len(lines) * 0.6:
+        if lines and sum(1 for ln in lines if len(ln) <= 2) > len(lines) * 0.5:
             return False
         return True
 
