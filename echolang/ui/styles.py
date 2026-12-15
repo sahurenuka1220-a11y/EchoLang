@@ -92,28 +92,50 @@ hr { border-color: var(--line) !important; }
 @keyframes echoRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .block-container { animation: echoRise .4s cubic-bezier(.22,.8,.3,1) both; }
 
+/* -------------------------------- sidebar -------------------------------- */
+section[data-testid="stSidebar"] { background: linear-gradient(180deg, var(--noir) 0%, var(--noir-2) 100%); border-right: 1px solid #000; }
+section[data-testid="stSidebar"] :is(p, label, span, li, h1, h2, h3, h4, small, [data-testid="stMarkdownContainer"] p) { color: var(--on-noir) !important; }
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: var(--on-noir-muted) !important; }
+section[data-testid="stSidebar"] hr { border-color: rgba(244,239,231,.18) !important; }
+section[data-testid="stSidebar"] h3 { border-bottom: 0; }
+section[data-testid="stSidebar"] .stRadio > div { gap: .25rem; }
+section[data-testid="stSidebar"] .stRadio label {
+  width: 100%; cursor: pointer; padding: .55rem .8rem; border-radius: 10px; border: 1px solid transparent;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+section[data-testid="stSidebar"] .stRadio label > div:first-child { display: none; }
+section[data-testid="stSidebar"] .stRadio label:hover { background: rgba(244,239,231,.08); transform: translateX(2px); }
+section[data-testid="stSidebar"] .stRadio label:has(input:checked) {
+  background: var(--on-noir); border-color: var(--on-noir); box-shadow: inset 4px 0 0 var(--taupe-2); }
+section[data-testid="stSidebar"] .stRadio label:has(input:checked) p { color: var(--noir) !important; font-weight: 700; }
+section[data-testid="stSidebar"] .stButton > button {
+  background: transparent !important; color: var(--on-noir) !important; border: 1px solid rgba(244,239,231,.4) !important; }
+section[data-testid="stSidebar"] .stButton > button:hover { background: rgba(244,239,231,.12) !important; border-color: var(--on-noir) !important; }
+[data-testid="stSidebarCollapseButton"] button, [data-testid="stExpandSidebarButton"] button { border-radius: 10px; }
+/* Sidebar text must beat the generic form-label rules (higher specificity) */
+section[data-testid="stSidebar"] .stRadio label p,
+section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label p,
+section[data-testid="stSidebar"] .stCheckbox label p,
+section[data-testid="stSidebar"] .stToggle label p,
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong { color: var(--on-noir) !important; }
+section[data-testid="stSidebar"] .stRadio label:has(input:checked) p,
+section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label:has(input:checked) p { color: var(--noir) !important; }
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: var(--on-noir-muted) !important; }
+/* hide the round radio dots; the highlighted pill already shows the active page */
+section[data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child,
+section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label > div:first-child:not(:has(p)) { display: none !important; }
 
-/* ===== ECHOLANG SIDEBAR TEXT VISIBILITY FIX ===== */
 
-/* Force all navigation text to remain light */
-section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label,
-section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label * {
-    color: #F4EFE7 !important;
-    -webkit-text-fill-color: #F4EFE7 !important;
-    opacity: 1 !important;
-}
-
-/* Keep selected navigation item dark on light background */
-section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label:has(input:checked),
-section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label:has(input:checked) * {
-    color: #171513 !important;
-    -webkit-text-fill-color: #171513 !important;
-}
-
-/* Ensure sidebar buttons remain visible */
-section[data-testid="stSidebar"] .stButton button {
-    color: #F4EFE7 !important;
-}
+.echo-brand-box { display: flex; align-items: center; gap: .75rem; padding: .3rem 0 .6rem; }
+.echo-brand-logo { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; }
+.echo-brand-logo svg { width: 44px; height: 44px; }
+.echo-brand-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--on-noir); letter-spacing: -.01em; line-height: 1.1; }
+.echo-brand-sub { font-size: .76rem; color: var(--on-noir-muted); margin-top: .2rem; }
+.echo-status { display: inline-flex; align-items: center; gap: .45rem; font-size: .78rem; font-weight: 600; color: var(--on-noir-muted); margin: 0 0 .8rem .1rem; }
+@keyframes echoDot { 0%,100% { box-shadow: 0 0 0 0 rgba(120,200,150,.55); } 50% { box-shadow: 0 0 0 6px rgba(120,200,150,0); } }
+.echo-dot { width: 8px; height: 8px; border-radius: 50%; background: #78C896; animation: echoDot 2s ease-in-out infinite; display: inline-block; }
+.echo-dot.off { background: #D9A441; animation: none; }
 
 /* ----------------------------- page hero + steps ----------------------------- */
 .echo-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #0E0E0E 0%, #231F1B 60%, #3A2F26 100%);
