@@ -559,6 +559,17 @@ def render_camera_translator(
     if ocr_res is not None:
         if not ocr_res.success:
             st.error(f"OCR failed: {ocr_res.error}")
+            with st.expander("How to fix Camera / Image OCR on Streamlit Cloud", expanded=True):
+                st.markdown(
+                    """
+1. **First run downloads models** — EasyOCR needs a one-time download. Wait 1–2 minutes and click **Extract Text** again.
+2. **Add system packages** — commit a `packages.txt` in the repo root with:
+   `tesseract-ocr`, `tesseract-ocr-eng`, `libgl1` (and language packs you need).
+3. **OCR Engine dropdown** — try **Tesseract** after packages.txt is deployed, or **EasyOCR** if models already cached.
+4. **Image quality** — use a sharp, well-lit photo; avoid huge camera images (the app now auto-downscales past 1600px).
+5. **Offline Mode** — turn it **off** in Settings if models are not cached locally.
+                    """
+                )
         else:
             conf_msg = (
                 f" (avg OCR confidence: {ocr_res.average_confidence * 100:.0f}%)"
