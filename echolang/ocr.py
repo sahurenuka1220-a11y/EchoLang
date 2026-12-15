@@ -1,10 +1,11 @@
-"""OCR engine supporting EasyOCR (primary) and Tesseract (optional fallback).
+"""OCR engine supporting EasyOCR (primary for photos/signs) and Tesseract.
 
-2.1 cloud hardening:
-- Downscale very large images before OCR (Streamlit Cloud RAM limits).
-- Clear, actionable errors when models cannot download or Tesseract is missing.
-- Prefer lighter Tesseract first when EasyOCR weights are not cached (cloud-friendly).
-- Never crash the app on OOM / missing DLLs; return structured OCRResult errors.
+2.1.2 accuracy fixes:
+- Stronger preprocessing for outdoor signs (contrast, grayscale, mild sharpen).
+- Prefer EasyOCR for natural-scene photos (signs, menus, camera); Tesseract for
+  clean scanned documents when weights are missing.
+- French/Spanish/German tess language packs used when lang_hint matches.
+- Reject near-empty / nonsense extractions so the UI can ask the user to retry.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 from echolang.config import EchoLangConfig
 from echolang.languages import get_language
@@ -29,9 +30,8 @@ from echolang.utils import (
 
 logger = get_logger("echolang.ocr")
 
-# Streamlit Cloud / low-RAM: keep longest side under this before OCR
 _MAX_OCR_SIDE = 1600
-_MIN_OCR_SIDE = 600
+_MIN_OCR_SIDE = 800  # signs benefit from a bit more resolution
 
 
 @dataclass
@@ -42,6 +42,32 @@ class OCRResult:
     blocks: list[dict[str, Any]] = field(default_factory=list)
     average_confidence: float | None = None
     error: str = ""
+
+
+def _preprocess_variants(image: Image.Image) -> list[tuple[str, Image.Image]]:
+    """Produce a few enhanced versions; OCR engines try them in order."""
+    base = ImageOps.exif_transpose(image).convert("RGB")
+    w, h = base.size
+    longest = max(w, h)
+    if longest < _MIN_OCR_SIDE:
+        scale = _MIN_OCR_SIDE / float(longest)
+        base = base.resize((int(w * scale), int(h * scale)), Image.Resampling.LANCZOS)
+    elif longest > _MAX_OCR_SIDE:
+        scale = _MAX_OCR_SIDE / float(longest)
+        base = base.resize((int(w * scale), int(h * scale)), Image.Resampling.LANCZOS)
+
+    gray = ImageOps.grayscale(base)
+    # Boost contrast for faded outdoor signs
+    contrast = ImageEnhance.Contrast(gray).enhance(1.8)
+    sharp = contrast.filter(ImageFilter.SHARPEN)
+    # Auto-contrast stretch
+    autocon = ImageOps.autocontrast(gray, cutoff=2)
+
+    return [
+        ("color", base),
+        ("contrast_gray", sharp.convert("RGB")),
+        ("autocontrast", autocon.convert("RGB")),
+    ]
 
 
 class OCREngine:
@@ -62,22 +88,6 @@ class OCREngine:
             return True
         return shutil.which("tesseract") is not None
 
-    def _preprocess_image(self, image_bytes: bytes) -> Image.Image:
-        img = Image.open(io.BytesIO(image_bytes))
-        img = ImageOps.exif_transpose(img).convert("RGB")
-        w, h = img.size
-        longest = max(w, h)
-        # Upscale tiny images for accuracy
-        if longest < _MIN_OCR_SIDE:
-            scale = _MIN_OCR_SIDE / float(longest)
-            img = img.resize((int(w * scale), int(h * scale)), Image.Resampling.LANCZOS)
-        # Downscale huge images to avoid OOM on Streamlit Cloud
-        elif longest > _MAX_OCR_SIDE:
-            scale = _MAX_OCR_SIDE / float(longest)
-            img = img.resize((int(w * scale), int(h * scale)), Image.Resampling.LANCZOS)
-            logger.info("Downscaled OCR image from %dx%d to %dx%d", w, h, img.size[0], img.size[1])
-        return img
-
     def extract_text(
         self,
         image_bytes: bytes,
@@ -87,7 +97,6 @@ class OCREngine:
         backend_override: str | None = None,
         offline_override: bool | None = None,
     ) -> OCRResult:
-        """Validate image and extract readable text using EasyOCR or Tesseract."""
         ok, safe_name, err = validate_upload(
             filename, len(image_bytes), ALLOWED_IMAGE_EXTENSIONS, self.config.max_upload_mb
         )
@@ -95,7 +104,8 @@ class OCREngine:
             return OCRResult(success=False, extracted_text="", error=err)
 
         try:
-            pil_img = self._preprocess_image(image_bytes)
+            raw = Image.open(io.BytesIO(image_bytes))
+            variants = _preprocess_variants(raw)
         except Exception as exc:
             return OCRResult(
                 success=False,
@@ -109,58 +119,91 @@ class OCREngine:
         easyocr_cached = any(model_dir.glob("*.pth"))
         tesseract_ok = self._is_tesseract_available()
 
-        # Cloud-friendly order:
-        # - If user forces a backend, honor it (with fallback).
-        # - If EasyOCR weights are not cached yet, try Tesseract first (lighter), then EasyOCR.
-        # - If weights are cached, EasyOCR first.
-        if pref == "easyocr":
-            order = ["easyocr", "tesseract"]
-        elif pref == "tesseract":
+        # Natural photos / signs: EasyOCR is usually better than Tesseract.
+        if pref == "tesseract":
             order = ["tesseract", "easyocr"]
-        elif not easyocr_cached and tesseract_ok:
+        elif pref == "easyocr":
+            order = ["easyocr", "tesseract"]
+        elif easyocr_cached:
+            order = ["easyocr", "tesseract"]
+        elif tesseract_ok and not easyocr_cached:
+            # Weights missing: try Tesseract, then EasyOCR download
             order = ["tesseract", "easyocr"]
         else:
             order = ["easyocr", "tesseract"]
 
         errors: list[str] = []
-        for backend in order:
-            try:
-                if backend == "easyocr":
-                    res = self._run_easyocr(pil_img, lang_hint=lang_hint, offline_only=offline_only)
-                elif backend == "tesseract":
-                    res = self._run_tesseract(pil_img, lang_hint=lang_hint)
-                else:
-                    continue
-            except MemoryError:
-                errors.append(
-                    f"{backend}: Out of memory. Use a smaller image or choose OCR Engine = Tesseract."
-                )
-                continue
-            except Exception as exc:
-                errors.append(f"{backend}: {exc}")
-                continue
+        best_weak: OCRResult | None = None
 
-            if res.success:
-                logger.info(
-                    "OCR extracted %d chars from %s via %s",
-                    len(res.extracted_text),
-                    safe_name,
-                    backend,
-                )
-                return res
-            errors.append(f"{backend}: {res.error}")
+        for backend in order:
+            for variant_name, img in variants:
+                try:
+                    if backend == "easyocr":
+                        res = self._run_easyocr(img, lang_hint=lang_hint, offline_only=offline_only)
+                    else:
+                        res = self._run_tesseract(img, lang_hint=lang_hint)
+                except MemoryError:
+                    errors.append(f"{backend}/{variant_name}: out of memory")
+                    continue
+                except Exception as exc:
+                    errors.append(f"{backend}/{variant_name}: {exc}")
+                    continue
+
+                if not res.success:
+                    errors.append(f"{backend}/{variant_name}: {res.error}")
+                    continue
+
+                # Prefer results that look like real words
+                if self._looks_plausible(res.extracted_text):
+                    logger.info(
+                        "OCR ok via %s/%s (%d chars) for %s",
+                        backend,
+                        variant_name,
+                        len(res.extracted_text),
+                        safe_name,
+                    )
+                    res.backend = f"{backend}"
+                    return res
+
+                # Keep best weak result as last resort
+                if best_weak is None or len(res.extracted_text) > len(best_weak.extracted_text):
+                    best_weak = res
+                    best_weak.backend = backend
+
+        if best_weak is not None and best_weak.extracted_text.strip():
+            # Return weak text but warn via error? Better return success with note in backend label
+            best_weak.backend = f"{best_weak.backend} (low-quality — please edit)"
+            return best_weak
 
         tip = (
-            " Tips: (1) Try a clearer, well-lit photo of printed text. "
-            "(2) In the OCR Engine dropdown choose Tesseract if available. "
-            "(3) On Streamlit Cloud, first EasyOCR run must download models — wait and retry once. "
-            "(4) Avoid very large images (over ~4 MP)."
+            " Tips: set Image Text Language Hint to the sign language (e.g. French). "
+            "Use OCR Engine = EasyOCR for photos of signs. "
+            "Crop the image to just the text if possible. "
+            "Edit the extracted text box before translating if OCR is wrong."
         )
         return OCRResult(
             success=False,
             extracted_text="",
-            error=(" | ".join(errors) if errors else "No OCR engine is available.") + tip,
+            error=(" | ".join(errors[:6]) if errors else "No OCR engine available.") + tip,
         )
+
+    @staticmethod
+    def _looks_plausible(text: str) -> bool:
+        """Heuristic: real OCR should have letters and not mostly digits/noise."""
+        cleaned = (text or "").strip()
+        if len(cleaned) < 2:
+            return False
+        letters = sum(1 for c in cleaned if c.isalpha())
+        digits = sum(1 for c in cleaned if c.isdigit())
+        if letters < 3:
+            return False
+        if digits > letters * 2:
+            return False
+        # Too many single-char lines often means noise
+        lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
+        if lines and sum(1 for ln in lines if len(ln) <= 2) > len(lines) * 0.6:
+            return False
+        return True
 
     def _run_easyocr(
         self, image: Image.Image, *, lang_hint: str, offline_only: bool
@@ -172,20 +215,18 @@ class OCREngine:
             return OCRResult(
                 success=False,
                 extracted_text="",
-                error="easyocr is not installed. Add easyocr to requirements.txt and redeploy.",
+                error="easyocr is not installed.",
             )
 
         spec = get_language(lang_hint)
         ocr_lang = spec.easyocr_code if (spec and spec.easyocr_code) else "en"
-        # EasyOCR needs at least one language; keep English as helper for mixed signs
+        # EasyOCR language codes that are known to work
+        supported = {
+            "en", "fr", "es", "de", "hi", "bn", "ta", "te", "kn", "mr", "ur", "ar", "ja",
+        }
+        if ocr_lang not in supported:
+            ocr_lang = "en"
         langs = ["en"] if ocr_lang == "en" else [ocr_lang, "en"]
-        # Some Indian languages are not in EasyOCR — fall back to English only
-        if ocr_lang not in {
-            "en", "hi", "bn", "ta", "te", "kn", "mr", "ur", "ar", "ja", "es", "fr", "de",
-        }:
-            langs = ["en"]
-            logger.info("EasyOCR has no code for hint=%s; using English reader", lang_hint)
-
         key = tuple(langs)
         model_dir = self._easyocr_model_dir()
 
@@ -193,18 +234,14 @@ class OCREngine:
             return OCRResult(
                 success=False,
                 extracted_text="",
-                error="Offline mode is on and EasyOCR weights are not downloaded locally.",
+                error="Offline mode on and EasyOCR weights missing.",
             )
-
         if not offline_only and not any(model_dir.glob("*.pth")):
             if not check_internet_connectivity("github.com", 443, timeout=3.0):
                 return OCRResult(
                     success=False,
                     extracted_text="",
-                    error=(
-                        "EasyOCR models are not cached and the app cannot reach github.com "
-                        "to download them. Disable Offline Mode, or install Tesseract on the host."
-                    ),
+                    error="Cannot download EasyOCR models (no network).",
                 )
 
         try:
@@ -239,7 +276,7 @@ class OCREngine:
                     success=False,
                     extracted_text="",
                     backend="easyocr",
-                    error="No readable text detected in the image. Try a sharper photo with higher contrast.",
+                    error="No readable text detected.",
                 )
             avg_conf = round(sum(confs) / len(confs), 3) if confs else None
             return OCRResult(
@@ -254,17 +291,14 @@ class OCREngine:
                 success=False,
                 extracted_text="",
                 backend="easyocr",
-                error="Out of memory while running EasyOCR. Use a smaller image or Tesseract.",
+                error="Out of memory running EasyOCR.",
             )
         except Exception as exc:
-            msg = str(exc)
-            if "CUDA" in msg or "cuda" in msg:
-                msg = "GPU/CUDA error (cloud hosts are CPU-only). Retry with gpu disabled path."
             return OCRResult(
                 success=False,
                 extracted_text="",
                 backend="easyocr",
-                error=msg,
+                error=str(exc),
             )
 
     def _run_tesseract(self, image: Image.Image, *, lang_hint: str) -> OCRResult:
@@ -273,9 +307,8 @@ class OCREngine:
                 success=False,
                 extracted_text="",
                 error=(
-                    "Tesseract binary is not installed on this host "
-                    "(common on Streamlit Community Cloud). "
-                    "Use EasyOCR, or add packages.txt with 'tesseract-ocr' for Cloud builds."
+                    "Tesseract not installed. Add packages.txt with tesseract-ocr "
+                    "and language packs, then reboot the Streamlit app."
                 ),
             )
         try:
@@ -286,13 +319,27 @@ class OCREngine:
 
             spec = get_language(lang_hint)
             tess_lang = spec.tesseract_code if (spec and spec.tesseract_code) else "eng"
-            try:
-                text = pytesseract.image_to_string(image, lang=tess_lang).strip()
-            except Exception:
-                # Language pack may be missing; fall back to English
-                text = pytesseract.image_to_string(image, lang="eng").strip()
+            # For mixed/unknown, try eng+lang
+            configs = [
+                (tess_lang, "--psm 6"),   # assume a block of text
+                (tess_lang, "--psm 11"),  # sparse text (signs)
+                ("eng", "--psm 6"),
+            ]
+            if tess_lang != "eng":
+                configs.insert(0, (f"eng+{tess_lang}", "--psm 6"))
 
-            if not text:
+            best_text = ""
+            for lang, cfg in configs:
+                try:
+                    text = pytesseract.image_to_string(image, lang=lang, config=cfg).strip()
+                except Exception:
+                    continue
+                if self._looks_plausible(text) and len(text) > len(best_text):
+                    best_text = text
+                elif not best_text and text:
+                    best_text = text
+
+            if not best_text:
                 return OCRResult(
                     success=False,
                     extracted_text="",
@@ -301,7 +348,7 @@ class OCREngine:
                 )
             return OCRResult(
                 success=True,
-                extracted_text=text,
+                extracted_text=best_text,
                 backend="tesseract",
             )
         except Exception as exc:
