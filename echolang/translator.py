@@ -237,11 +237,14 @@ class TranslationEngine:
             want_alts = return_alternatives and len(chunks) == 1 and len(chunk) <= 250
             num_beams = 4
             num_ret = 3 if want_alts else 1
+            # Scale generation budget with input length so multi-sentence
+            # paragraphs are not truncated mid-way by OPUS-MT.
+            token_budget = max(256, min(1024, int(len(chunk.split()) * 8) + 64))
 
             with torch.no_grad():
                 outputs = model.generate(
                     **encoded,
-                    max_new_tokens=768,
+                    max_new_tokens=token_budget,
                     num_beams=num_beams,
                     num_return_sequences=num_ret,
                     early_stopping=True,
@@ -271,7 +274,7 @@ class TranslationEngine:
                 seq_probs.append(prob)
 
         avg_prob = round(sum(seq_probs) / len(seq_probs), 4) if seq_probs else None
-        return "\n".join(translated_chunks).strip(), avg_prob, alternatives, version
+        return " ".join(c.strip() for c in translated_chunks if c.strip()).strip(), avg_prob, alternatives, version
 
     def _run_nllb_chunks(
         self,
@@ -309,12 +312,13 @@ class TranslationEngine:
             ).to(device)
             want_alts = return_alternatives and len(chunks) == 1 and len(chunk) <= 250
             num_ret = 3 if want_alts else 1
+            token_budget = max(256, min(1024, int(len(chunk.split()) * 8) + 64))
 
             with torch.no_grad():
                 outputs = model.generate(
                     **encoded,
                     forced_bos_token_id=forced_bos,
-                    max_new_tokens=768,
+                    max_new_tokens=token_budget,
                     num_beams=4,
                     num_return_sequences=num_ret,
                     early_stopping=True,
@@ -342,7 +346,7 @@ class TranslationEngine:
                 seq_probs.append(prob)
 
         avg_prob = round(sum(seq_probs) / len(seq_probs), 4) if seq_probs else None
-        return "\n".join(translated_chunks).strip(), avg_prob, alternatives, version
+        return " ".join(c.strip() for c in translated_chunks if c.strip()).strip(), avg_prob, alternatives, version
 
     def _run_argos_chunks(
         self, *, chunks: list[str], src_code: str, tgt_code: str
@@ -630,7 +634,14 @@ class TranslationEngine:
                     chunks_processed=len(chunk_text(text_for_model, self.config.chunk_max_chars)),
                 )
 
-        chunks = chunk_text(text_for_model, self.config.chunk_max_chars)
+        # Prefer sentence-sized chunks so OPUS-MT does not truncate mid-paragraph.
+        # A single generate() call often drops later sentences on en-* models.
+        import re as _re
+        _sent_parts = [s.strip() for s in _re.split(r"(?<=[.!?।॥])\s+", text_for_model) if s.strip()]
+        if len(_sent_parts) > 1 and all(len(s) <= self.config.chunk_max_chars for s in _sent_parts):
+            chunks = _sent_parts
+        else:
+            chunks = chunk_text(text_for_model, self.config.chunk_max_chars)
         errors: list[str] = []
 
         # Ordered candidate execution strategy
